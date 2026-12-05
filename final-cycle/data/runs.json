@@ -246,5 +246,36 @@
     "atm_iv": 0.3265
    }
   }
+ },
+ {
+  "generated_at": "2026-12-05T10:44:17Z",
+  "for": "2026-12-07",
+  "n_orders": 0,
+  "tickers": {
+   "TSLA": {
+    "mode": "IDLE",
+    "dir": 0,
+    "points": 1,
+    "flow": -0.1078,
+    "irregular": 0.46,
+    "atm_iv": 0.494
+   },
+   "NVDA": {
+    "mode": "IDLE",
+    "dir": 0,
+    "points": 3,
+    "flow": 0.116,
+    "irregular": 0.5704,
+    "atm_iv": 0.7725
+   },
+   "MSFT": {
+    "mode": "STRIKER",
+    "dir": 1,
+    "points": 4,
+    "flow": 0.8443,
+    "irregular": 0.476,
+    "atm_iv": 0.4003
+   }
+  }
  }
 ]
