@@ -40,5 +40,33 @@
   "strike": 480.0,
   "qty": 3,
   "plan": {}
+ },
+ {
+  "id": "nvda-striker-long-2026-12-08",
+  "ticker": "NVDA",
+  "conid": 4815747,
+  "for": "2026-12-08",
+  "mode": "STRIKER",
+  "structure": "long_option",
+  "role": "long",
+  "contract": "put",
+  "expiry": "2026-12-14",
+  "strike": 127.0,
+  "qty": 3,
+  "plan": {}
+ },
+ {
+  "id": "tsla-striker-long-2026-12-08",
+  "ticker": "TSLA",
+  "conid": 76792991,
+  "for": "2026-12-08",
+  "mode": "STRIKER",
+  "structure": "long_option",
+  "role": "long",
+  "contract": "call",
+  "expiry": "2026-12-14",
+  "strike": 375.0,
+  "qty": 2,
+  "plan": {}
  }
 ]
