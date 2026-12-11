@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "msft-striker-long-2026-12-14",
+    "for": "2026-12-14",
+    "order_type": "mkt",
+    "action": "BUY",
+    "qty": 2,
+    "underlying": 272093,
+    "contract": "call",
+    "expiry": "2026-12-21",
+    "strike": 447.5,
+    "ref": "open"
+  }
+]
