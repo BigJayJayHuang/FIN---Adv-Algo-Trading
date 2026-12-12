@@ -1,10 +1,13 @@
-# Open-interest chunks (final project)
+# Off the Curve (final project)
+
+Finding abnormal positioning in options on futures. A "chunk" is one abnormal cluster of open interest.
 
 Not pushed yet. Everything runs locally with the course venv: from this folder, `../../venv/bin/python <script>`.
 
 ## Daily use
 
 ```
+../../venv/bin/python kalshi_probe.py      # Kalshi odds -> data/kalshi/ (optional cross-check)
 ../../venv/bin/python fetch_oi.py --pull     # LSEG -> data/rows.csv.gz (Workspace open)
 ../../venv/bin/python checks.py              # engine checks -> data/checks.json (optional, ~4 min)
 ../../venv/bin/python build.py               # engine + tests -> data/oi_data.js, data/outcomes.csv
@@ -34,6 +37,8 @@ build.py --rows data/rows.csv.gz,data/rows_nvda.csv.gz  # main dashboard + the N
 | `research.py` | preliminary tests: direction, credit-spread P&L, magnet, quiet/loud rule, event scorecards, outcome log |
 | `flow.py` | quiet vs loud builds: implied vol backed out of every settle (Black-76), vol change while OI grew |
 | `events_lib.py` | the event library (add new events here) |
+| `kalshi_probe.py` | pulls Kalshi outcome markets (Fed, CPI, Nvidia CEO, Iran, recession) and their daily odds -> data/kalshi/ |
+| `kalshi_chain.py` | turns Kalshi odds into daily indexes mapped to our futures; flags chunks Kalshi agrees / disagrees with |
 | `checks.py` | engine checks: plant-and-find, no look-ahead, noise-bar stability |
 | `gaps.py` | data coverage / missing-day check |
 | `build.py` | rows -> `data/oi_data.js` for the page |

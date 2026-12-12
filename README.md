@@ -5,7 +5,7 @@
 **Options strategies, live trading signals and market-microstructure research, built over one semester at Duke.**
 
 [**Live site →**](https://bigjayjayhuang.github.io/FIN---Adv-Algo-Trading/) &nbsp;·&nbsp;
-[Final project: Open-Interest Chunks](https://bigjayjayhuang.github.io/FIN---Adv-Algo-Trading/oi/) &nbsp;·&nbsp;
+[Final project: Off the Curve](https://bigjayjayhuang.github.io/FIN---Adv-Algo-Trading/oi/) &nbsp;·&nbsp;
 [Thesis: Footprints Before the News](https://bigjayjayhuang.github.io/FIN---Adv-Algo-Trading/thesis/)
 
 <sub>Jason Huang · Duke FinTech M.Eng. · Fall 2026 · Prof. Jacob Vestal</sub>
@@ -22,7 +22,7 @@ Every project is a standalone page on GitHub Pages: open it and it runs, no inst
 
 | | Project | What it is | Runs |
 |---|---|---|---|
-| 🏁 | [**Open-Interest Chunks**](https://bigjayjayhuang.github.io/FIN---Adv-Algo-Trading/oi/) · [`oi/`](oi/) | **Final project.** Finds abnormally large, growing clusters of open interest in options on futures, follows each one day by day, tests them against shuffled noise and real events, and shows only what clears the bar. | daily (LSEG) |
+| <img src="oi/logo.svg" alt="" width="22"> | [**Off the Curve**](https://bigjayjayhuang.github.io/FIN---Adv-Algo-Trading/oi/) · [`oi/`](oi/) | **Final project.** Finding abnormal positioning in options on futures: finds abnormally large, growing clusters of open interest in options on futures, follows each one day by day, tests them against shuffled noise and real events, and shows only what clears the bar. | daily (LSEG) |
 | 📜 | [**Footprints Before the News**](https://bigjayjayhuang.github.io/FIN---Adv-Algo-Trading/thesis/) · [`thesis/`](thesis/) | **Final project, part 1.** Investment thesis on spotting informed trading before the headline: quiet volume, breaks from the cross-asset web, minute bursts, options flow and greeks, prediction-market jumps. | nightly Action |
 | 🌙 | [**Sleeper / Striker**](https://bigjayjayhuang.github.io/FIN---Adv-Algo-Trading/final-cycle/) · [`final-cycle/`](final-cycle/) | Sells theta when the options tape is quiet, follows irregular one-sided flow when it isn't, and writes `open_orders.json` for Sanji, the course's order filler. | nightly Action |
 | 🛞 | [**The Wheel**](https://bigjayjayhuang.github.io/FIN---Adv-Algo-Trading/hw3/) · [`hw3/`](hw3/) | INTC wheel backtest: puts sized off a 3-tier realized-vol regime while flat, covered calls sized off cost basis while holding, with a stated thesis checked against the result. | |
@@ -32,7 +32,9 @@ Every project is a standalone page on GitHub Pages: open it and it runs, no inst
 
 ---
 
-## 🏁 Final project: Open-Interest Chunks
+## <img src="oi/logo.svg" alt="" width="34" align="top"> Final project: Off the Curve
+
+*Finding abnormal positioning in options on futures.* A "chunk" is one abnormal cluster of open interest: neighbouring strikes, same expiry and side, sitting far off the curve the rest of the market follows.
 
 > **Question:** when someone takes a big position before news, does it show up in options open interest first, and can you trade it?
 
@@ -70,6 +72,7 @@ All results are on ~60 trading days and labeled preliminary on the page. Every t
 | **Going against the crowd** | Chunks that disagree with their market's lean did better on direction and spread P&L (rank corr −0.29, p ≈ 0.002). Holds for both risk-on and risk-off chunks |
 | **Quiet vs loud builds** | Credit spreads with quiet builds and against loud ones: **+5.7% per trade on risk vs −0.7%** on random days (58 trades, p ≈ 0.01) |
 | **Signals combine** | A combined score fit on one half of the dates predicted the other half in **all 6** out-of-sample tests |
+| **Kalshi as a warning light** | Prediction-market odds moved *after* the options (Nvidia comeback, Fed hike, oil drop). But when the linked Kalshi markets moved against a chunk, it was wrong about 2 times in 3 (32% hit rate, −4.8% spread return) |
 | **Direction on its own** | ❌ A coin flip (~50%). The thesis expected more |
 | **"Paying up = informed"** | ❌ Reversed: loud builds went the wrong way |
 | **Engine checks** | ✅ No look-ahead (0 mismatches) · stable noise bar · fake builds planted in real data are found |
@@ -108,7 +111,7 @@ Orders are checked locally against the [Sanji order spec](https://jakevestal.git
 
 ```
 ├── index.html              course landing page (live previews of every project)
-├── oi/                     final project: open-interest chunks engine + dashboard
+├── oi/                     final project: Off the Curve (abnormal open interest engine + dashboard)
 │   ├── fetch_oi.py         LSEG → standard rows (the only part that talks to LSEG)
 │   ├── chunks.py           the engine: fair curve, chunks, tracking, context, noise test
 │   ├── flow.py             quiet vs loud builds (Black-76 implied vol from settles)
@@ -124,7 +127,7 @@ Orders are checked locally against the [Sanji order spec](https://jakevestal.git
 
 ## 🧰 Built with
 
-Python (pandas, NumPy, SciPy) · LSEG Data Library · yfinance · GitHub Actions · GitHub Pages · plain HTML/CSS/JS with hand-drawn SVG charts (Plotly only for the 3D surface) · Polymarket & Kalshi public APIs (thesis tracker)
+Python (pandas, NumPy, SciPy) · LSEG Data Library · Kalshi API · yfinance · GitHub Actions · GitHub Pages · plain HTML/CSS/JS with hand-drawn SVG charts (Plotly only for the 3D surface) · Polymarket & Kalshi public APIs (thesis tracker)
 
 ## 📚 References
 

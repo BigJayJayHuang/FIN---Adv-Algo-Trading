@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open-Interest Chunks - Final Project Demo</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<title>Off the Curve: abnormal positioning in options on futures</title>
 <style>
   :root {
     color-scheme: light;
@@ -104,7 +105,8 @@
 <body>
 <header class="wrap">
   <p class="eyebrow"><a href="../index.html">FINTECH 535</a> &middot; Final project &middot; Jason Huang</p>
-  <h1>Open-Interest Chunks</h1>
+  <h1 style="display:flex;align-items:center;gap:14px"><img src="logo.svg" alt="" width="52" height="52" style="flex:none">Off the Curve</h1>
+  <p class="sub" style="font-size:17px;margin-bottom:6px"><i>Finding abnormal positioning in options on futures.</i></p>
   <p class="sub">Open interest only rises when a contract is actually opened and held, so it can't be faked the way volume can. This page finds
     <b>abnormally large, growing clusters of open interest</b> ("chunks") in options on futures, follows each one day by day, and shows what changed, newest first.
     <b>Focus</b> shows only what clears the noise test; <b>Everything</b> shows all of it.</p>
@@ -255,7 +257,8 @@
       <li><b>Thesis so far:</b> chunks alone don't predict direction (about 50/50). What does carry information:
         <b>(1) volatility</b>: after a chunk in focus, markets moved more than options had priced in (so chunks say <i>that</i> something is coming);
         <b>(2) quiet vs loud builds</b>${fr.n ? `: following quiet builds and fading loud ones made ${fr.mean_return_on_risk}% per trade on risk vs ${fr.random_days_mean}% on random days (${fr.n} trades, p = ${fr.p_value})` : ""};
-        <b>(3) against the crowd</b>: chunks that disagree with their market's lean did better; and <b>(4) combining signals</b> held up on data the model never saw.
+        <b>(3) against the crowd</b>: chunks that disagree with their market's lean did better; <b>(4) combining signals</b> held up on data the model never saw;
+        and <b>(5) Kalshi as a warning light</b>: prediction-market odds moved <i>after</i> the options, but chunks the linked Kalshi markets disagreed with were wrong about 2 times in 3.
         All preliminary: ~60 days, found while exploring, and needing new days to confirm.</li>
       <li><b>Next:</b> the remaining markets, monthly options for ES/NQ/ZN, expired contracts (for the March&ndash;April oil events and a longer history), a news check on each chunk, then one trade a day through Sanji.</li></ul>`;
   }
@@ -286,7 +289,7 @@
   const icon = { NEW: "●", GROWING: "▲", SHRINKING: "▼", DONE: "■", HOLDING: "–" };
   const label = { NEW: "New", GROWING: "Growing", SHRINKING: "Shrinking", DONE: "Done", HOLDING: "Holding" };
   const tagShort = { steady: "steady build", spike: "one-day spike", event: "scheduled event", roll: "roll", repeat: "repeats quarterly", gap: "data gap",
-    spread: "spread", cross: "confirmed elsewhere", quiet: "quiet build", loud: "loud build", contrarian: "against the crowd", withcrowd: "with the crowd", standout: "stands out in storm", stormnoise: "storm noise", against: "against the tide",
+    spread: "spread", cross: "confirmed elsewhere", quiet: "quiet build", loud: "loud build", contrarian: "against the crowd", withcrowd: "with the crowd", kalshi_with: "Kalshi agrees", kalshi_against: "Kalshi disagrees", standout: "stands out in storm", stormnoise: "storm noise", against: "against the tide",
     diverge: "divergence", estimated: "estimated day", preexisting: "already there" };
   function refreshAll() { drawStatus(); drawTiles(); drawFeed(); if (typeof drawSurface === "function" && D.surfaces) drawSurface(); }
   function drawViewChips() {
@@ -672,6 +675,7 @@
           <li><b>Storm mode</b>: when a whole market is churning, judge a chunk against that day, not against normal days.</li>
           <li><b>Divergence</b>: price one way, new money the other, as a market-level warning.</li>
           <li><b>A noise test instead of a fixed top-N</b>: the data decides how much to show.</li>
+          <li><b>Prediction markets as a warning light</b>: Kalshi odds mostly moved <i>after</i> the options (Nvidia, the Fed hike, the oil drop), so they're no early warning. But when the linked Kalshi markets moved against a chunk, the chunk was wrong about 2 times in 3; when they agreed it did better. Exiting when Kalshi "catches up" hurt, so that idea was dropped.</li>
           <li><b>Trade the volatility, not just the direction</b>: sell premium alongside quiet builds; don't sell premium into a chunk in focus.</li></ul></div>
         <div class="box"><h4>The thesis, revised</h4><div class="small">
           Big positioning does show up before the news, and the move that follows does beat what options priced in. But <b>the footprint tells you <i>that</i> a move is coming more than <i>which way</i></b>.

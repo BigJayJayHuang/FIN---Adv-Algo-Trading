@@ -4,3 +4,4 @@ data/raw/
 data/raw_*/
 data/demo_rows.csv.gz
 __pycache__/
+data/kalshi/

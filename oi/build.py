@@ -75,6 +75,36 @@ def main():
             c["tags"].append(t)
             oc["tags"].append({"key": t[0], "text": t[1], "pts": t[2]})
             oc["score"] = int(max(0, min(100, oc["score"] + t[2])))
+    # Kalshi cross-check (optional: needs data/kalshi from kalshi_probe.py). A warning light, not an early signal:
+    # chunks whose linked prediction markets moved the other way in the 5 days before have mostly been wrong.
+    kpath = os.path.join(HERE, "data", "kalshi", "daily.csv")
+    if os.path.exists(kpath):
+        import kalshi_chain as K
+        km, kd = K.load(os.path.join(HERE, "data", "kalshi"))
+        kidx = K.build_indexes(km, kd)
+        real_days = sorted(set(out["_df"][out["_df"]["est"] == 0]["date"]))
+        KZ = K.zscores(K.deltas_on(kidx, real_days))
+        n_k = 0
+        for cid, c in out["_chunks"].items():
+            dirn = 1 if c["cp"] == "C" else -1
+            v = K.priced_in(c["asset"], dirn, c["created"], KZ, real_days)
+            oc = out["chunks"][cid]
+            oc["kalshi"] = None if v is None else round(v, 2)
+            if v is None:
+                continue
+            names = [K.CHAIN[k][0] for k in K.linked(c["asset"]) if k in KZ]
+            if v >= K.AGREE_Z:
+                t = ("kalshi_with", f"Kalshi agrees: the linked prediction markets ({'; '.join(names[:2])}) moved this chunk's way in the 5 days before it appeared", +5)
+            elif v <= -K.AGREE_Z:
+                t = ("kalshi_against", f"Kalshi disagrees: the linked prediction markets ({'; '.join(names[:2])}) moved the other way in the 5 days before it appeared. So far chunks like this were wrong about 2 times in 3", -10)
+            else:
+                continue
+            n_k += 1
+            c["tags"].append(t)
+            oc["tags"].append({"key": t[0], "text": t[1], "pts": t[2]})
+            oc["score"] = int(max(0, min(100, oc["score"] + t[2])))
+        out["kalshi"] = {"indexes": {k: K.CHAIN[k][0] for k in kidx}, "flagged": n_k, "last": str(max(max(s.index) for s in kidx.values()))}
+        print(f"Kalshi cross-check: {n_k} chunks flagged", flush=True)
     res, od = research.run_all(out, cls)
     od["flow"] = od["id"].map(lambda i: cls.get(i, ("unclear", None))[0])
     out["research"] = res
