@@ -372,33 +372,33 @@
   }
  },
  {
-  "generated_at": "2026-12-11T18:13:02Z",
+  "generated_at": "2026-12-12T16:56:03Z",
   "for": "2026-12-14",
   "n_orders": 1,
   "tickers": {
    "TSLA": {
     "mode": "IDLE",
     "dir": 0,
-    "points": 3,
-    "flow": -0.0627,
-    "irregular": 0.2915,
-    "atm_iv": 0.5066
+    "points": 2,
+    "flow": 0.0748,
+    "irregular": 0.4107,
+    "atm_iv": 0.5305
    },
    "NVDA": {
     "mode": "IDLE",
     "dir": 0,
-    "points": 3,
-    "flow": -0.2235,
-    "irregular": 0.2891,
-    "atm_iv": 0.6591
+    "points": 2,
+    "flow": 0.095,
+    "irregular": 0.4596,
+    "atm_iv": 0.6726
    },
    "MSFT": {
     "mode": "STRIKER",
     "dir": 1,
     "points": 3,
-    "flow": 0.7709,
-    "irregular": 0.8042,
-    "atm_iv": 0.3732
+    "flow": 0.7638,
+    "irregular": 0.6283,
+    "atm_iv": 0.4022
    }
   }
  }
