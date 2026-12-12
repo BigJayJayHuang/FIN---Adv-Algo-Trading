@@ -1,0 +1,606 @@
+{
+ "cut": 3.319,
+ "cut_stability": {
+  "all_runs": 3.319,
+  "first_half": 3.319,
+  "second_half": 3.42,
+  "shown_all": 31,
+  "shown_first_half": 31,
+  "shown_second_half": 27
+ },
+ "look_ahead": [
+  {
+   "cutoff": "2026-11-02",
+   "chunks_by_then": 196,
+   "mismatches": 0,
+   "examples": []
+  },
+  {
+   "cutoff": "2026-11-23",
+   "chunks_by_then": 266,
+   "mismatches": 0,
+   "examples": []
+  }
+ ],
+ "planted": [
+  {
+   "shape": "one day",
+   "level_pct_of_market": 0.5,
+   "planted": 10,
+   "found": 7,
+   "notable": 0,
+   "median_days_to_find": 0.0,
+   "median_days_to_notable": null,
+   "details": [
+    {
+     "asset": "ZN",
+     "start": "2026-11-04",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.765,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-10-15",
+     "found": false
+    },
+    {
+     "asset": "GC",
+     "start": "2026-10-19",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.414,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-10-09",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.766,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "CL",
+     "start": "2026-10-27",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.89,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "GC",
+     "start": "2026-10-21",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.894,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NG",
+     "start": "2026-10-28",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.831,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-10-30",
+     "found": true,
+     "days_to_find": 5,
+     "strength": 1.338,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-11-03",
+     "found": false
+    },
+    {
+     "asset": "ZN",
+     "start": "2026-10-27",
+     "found": false
+    }
+   ]
+  },
+  {
+   "shape": "one day",
+   "level_pct_of_market": 1.0,
+   "planted": 10,
+   "found": 10,
+   "notable": 2,
+   "median_days_to_find": 0.0,
+   "median_days_to_notable": 0.0,
+   "details": [
+    {
+     "asset": "SR3",
+     "start": "2026-10-20",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.042,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "ZN",
+     "start": "2026-10-13",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.217,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-11-11",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.189,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-10-26",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.702,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "GC",
+     "start": "2026-10-06",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.434,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NG",
+     "start": "2026-10-28",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.414,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "ES",
+     "start": "2026-11-13",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.662,
+     "notable": true,
+     "days_to_notable": 0
+    },
+    {
+     "asset": "ES",
+     "start": "2026-11-17",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.445,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-10-26",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.003,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "ES",
+     "start": "2026-10-26",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.907,
+     "notable": true,
+     "days_to_notable": 0
+    }
+   ]
+  },
+  {
+   "shape": "one day",
+   "level_pct_of_market": 2.0,
+   "planted": 10,
+   "found": 10,
+   "notable": 4,
+   "median_days_to_find": 0.0,
+   "median_days_to_notable": 0.0,
+   "details": [
+    {
+     "asset": "GC",
+     "start": "2026-11-17",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.414,
+     "notable": true,
+     "days_to_notable": 0
+    },
+    {
+     "asset": "GC",
+     "start": "2026-10-09",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.414,
+     "notable": true,
+     "days_to_notable": 0
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-11-11",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.959,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-11-18",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.533,
+     "notable": true,
+     "days_to_notable": 0
+    },
+    {
+     "asset": "ZN",
+     "start": "2026-11-16",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.032,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "ZN",
+     "start": "2026-10-05",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.436,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-10-26",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.723,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NG",
+     "start": "2026-11-18",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.994,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-10-05",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.554,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "GC",
+     "start": "2026-11-23",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.414,
+     "notable": true,
+     "days_to_notable": 0
+    }
+   ]
+  },
+  {
+   "shape": "over 5 days",
+   "level_pct_of_market": 0.5,
+   "planted": 10,
+   "found": 6,
+   "notable": 1,
+   "median_days_to_find": 0.0,
+   "median_days_to_notable": 4.0,
+   "details": [
+    {
+     "asset": "ZN",
+     "start": "2026-11-04",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.765,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-10-15",
+     "found": false
+    },
+    {
+     "asset": "GC",
+     "start": "2026-10-19",
+     "found": true,
+     "days_to_find": 4,
+     "strength": 3.162,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-10-09",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.844,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "CL",
+     "start": "2026-10-27",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.275,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "GC",
+     "start": "2026-10-21",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.641,
+     "notable": true,
+     "days_to_notable": 4
+    },
+    {
+     "asset": "NG",
+     "start": "2026-10-28",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.263,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-10-30",
+     "found": false
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-11-03",
+     "found": false
+    },
+    {
+     "asset": "ZN",
+     "start": "2026-10-27",
+     "found": false
+    }
+   ]
+  },
+  {
+   "shape": "over 5 days",
+   "level_pct_of_market": 1.0,
+   "planted": 10,
+   "found": 10,
+   "notable": 3,
+   "median_days_to_find": 0.0,
+   "median_days_to_notable": 3.0,
+   "details": [
+    {
+     "asset": "SR3",
+     "start": "2026-10-20",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 1.756,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "ZN",
+     "start": "2026-10-13",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.244,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-11-11",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.902,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-10-26",
+     "found": true,
+     "days_to_find": 1,
+     "strength": 3.665,
+     "notable": true,
+     "days_to_notable": 3
+    },
+    {
+     "asset": "GC",
+     "start": "2026-10-06",
+     "found": true,
+     "days_to_find": 2,
+     "strength": 3.167,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NG",
+     "start": "2026-10-28",
+     "found": true,
+     "days_to_find": 3,
+     "strength": 3.162,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "ES",
+     "start": "2026-11-13",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.0,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "ES",
+     "start": "2026-11-17",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.062,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-10-26",
+     "found": true,
+     "days_to_find": 1,
+     "strength": 3.359,
+     "notable": true,
+     "days_to_notable": 3
+    },
+    {
+     "asset": "ES",
+     "start": "2026-10-26",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.478,
+     "notable": true,
+     "days_to_notable": 5
+    }
+   ]
+  },
+  {
+   "shape": "over 5 days",
+   "level_pct_of_market": 2.0,
+   "planted": 10,
+   "found": 10,
+   "notable": 2,
+   "median_days_to_find": 0.0,
+   "median_days_to_notable": 6.5,
+   "details": [
+    {
+     "asset": "GC",
+     "start": "2026-11-17",
+     "found": true,
+     "days_to_find": 1,
+     "strength": 3.162,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "GC",
+     "start": "2026-10-09",
+     "found": true,
+     "days_to_find": 1,
+     "strength": 3.162,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-11-11",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.268,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-11-18",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.491,
+     "notable": true,
+     "days_to_notable": 9
+    },
+    {
+     "asset": "ZN",
+     "start": "2026-11-16",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.167,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "ZN",
+     "start": "2026-10-05",
+     "found": true,
+     "days_to_find": 1,
+     "strength": 1.841,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "SR3",
+     "start": "2026-10-26",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.372,
+     "notable": true,
+     "days_to_notable": 4
+    },
+    {
+     "asset": "NG",
+     "start": "2026-11-18",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 3.174,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "NQ",
+     "start": "2026-10-05",
+     "found": true,
+     "days_to_find": 0,
+     "strength": 2.942,
+     "notable": false,
+     "days_to_notable": null
+    },
+    {
+     "asset": "GC",
+     "start": "2026-11-23",
+     "found": true,
+     "days_to_find": 1,
+     "strength": 3.162,
+     "notable": false,
+     "days_to_notable": null
+    }
+   ]
+  }
+ ],
+ "built": "2026-12-11 21:11"
+}

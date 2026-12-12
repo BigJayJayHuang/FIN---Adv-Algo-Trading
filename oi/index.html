@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-Interest Chunks - Final Project Demo</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3ecdf; --surface: #fbf7ee; --surface-2: #ede4d3;
+    --ink: #2b2620; --ink-2: #5a5144; --ink-3: #75695a;
+    --hair: #dfd4bf; --grid: #e7dece; --accent: #1d6f6a; --accent-2: #b85a33;
+    --h0: #f1ece1; --h1: #cfe3df; --h2: #8fc3bb; --h3: #4b9b92; --h4: #1d6f6a; --h5: #0f4743;
+    --o0: #efe8dc; --o1: #f6d9c4; --o2: #ecb08a; --o3: #d7804f; --o4: #b85a33; --o5: #7f3517;
+    --up: #1f8a4c; --down: #c4352b; --wait: #8a6d1f;
+    --shadow: 0 1px 2px rgba(80,60,20,.07), 0 10px 24px -14px rgba(80,60,20,.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #1f1b16; --surface: #29241d; --surface-2: #332d24;
+      --ink: #f2eadb; --ink-2: #cdc3af; --ink-3: #a29883;
+      --hair: #40382c; --grid: #3a3328; --accent: #4fb0a8; --accent-2: #e58a5e;
+      --h0: #2e2922; --h1: #1f3f3c; --h2: #22625b; --h3: #2f8a80; --h4: #4fb0a8; --h5: #9fdcd3;
+      --o0: #2e2922; --o1: #4a3022; --o2: #7a4426; --o3: #b2602f; --o4: #e58a5e; --o5: #f7c3a3;
+      --up: #3fbf6a; --down: #ef5b50; --wait: #d8b35a; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header.wrap { padding-top: 44px; padding-bottom: 6px; }
+  .eyebrow { margin: 0 0 6px; color: var(--ink-3); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .eyebrow a { color: inherit; }
+  h1 { margin: 0 0 8px; font: 600 clamp(28px, 4.6vw, 42px)/1.1 ui-serif, Georgia, "Iowan Old Style", serif; }
+  h2 { margin: 0 0 6px; font: 600 22px/1.2 ui-serif, Georgia, serif; }
+  .sub { color: var(--ink-2); max-width: 78ch; margin: 0 0 10px; }
+  .card { background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); margin-top: 18px; }
+  .muted { color: var(--ink-3); } .small { font-size: 13px; }
+  .demo { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--accent-2) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent); font-size: 13.5px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
+  .tile { background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; padding: 12px 14px; }
+  .tile .k { font-size: 11.5px; color: var(--ink-3); letter-spacing: .05em; text-transform: uppercase; }
+  .tile .v { font: 600 26px/1.2 ui-serif, Georgia, serif; }
+  .tile .d { font-size: 12.5px; color: var(--ink-2); }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+  .chip { font: 600 12px/1 ui-sans-serif, system-ui; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--hair); background: transparent; color: var(--ink-2); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+  .sep { width: 10px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .tbl th { text-align: left; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--hair); position: sticky; top: 0; background: var(--surface); }
+  .tbl td { padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  .tbl td.r, .tbl th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  .feed tbody tr { cursor: pointer; }
+  .feed tbody tr:hover { background: var(--surface-2); }
+  .feed tbody tr.sel { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .scroll { overflow: auto; max-height: 560px; }
+  .ev { display: inline-flex; gap: 5px; align-items: center; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hair); white-space: nowrap; }
+  .ev.NEW { color: var(--accent); border-color: var(--accent); }
+  .ev.GROWING { color: var(--up); border-color: var(--up); }
+  .ev.SHRINKING { color: var(--wait); border-color: var(--wait); }
+  .ev.DONE { color: var(--ink-3); }
+  .tag { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink-2); margin: 0 3px 3px 0; white-space: nowrap; }
+  .tag.plus { border-color: var(--accent); color: var(--accent); }
+  .tag.minus { border-color: color-mix(in srgb, var(--accent-2) 70%, transparent); color: var(--accent-2); }
+  .bar { position: relative; display: inline-block; width: 54px; height: 6px; border-radius: 3px; background: var(--grid); vertical-align: middle; margin-right: 6px; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--accent); }
+  .detail h3 { margin: 0; font: 600 20px/1.25 ui-serif, Georgia, serif; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13.5px; margin: 10px 0; }
+  .kv div:nth-child(odd) { color: var(--ink-3); }
+  .note { background: var(--surface-2); border-radius: 10px; padding: 9px 12px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+  .heat { overflow-x: auto; }
+  .heat svg { display: block; }
+  .tip { position: fixed; pointer-events: none; z-index: 20; padding: 7px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--hair); box-shadow: 0 6px 20px -8px rgba(0,0,0,.35); font-size: 12.5px; opacity: 0; max-width: 280px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  #plot3d { width: 100%; height: 520px; }
+  .ok { color: var(--up); font-weight: 650; } .warn { color: var(--accent-2); font-weight: 650; }
+  main a, header a { color: var(--accent); }
+  code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+  .status { margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .status b.big { font: 600 18px/1.2 ui-serif, Georgia, serif; }
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hair); }
+  .pill.calm { color: var(--up); border-color: var(--up); } .pill.busy { color: var(--accent-2); border-color: var(--accent-2); }
+  .mood { font-size: 12.5px; }
+  .mood td { padding: 3px 6px; border-bottom: 1px solid var(--grid); }
+  .cells { display: flex; gap: 2px; }
+  .cells i { display: block; width: 9px; height: 16px; border-radius: 2px; }
+  .cells i.st { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .cells i.dv { box-shadow: inset 0 -4px 0 var(--ink); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .box { border: 1px solid var(--hair); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+  .box h4 { margin: 0 0 4px; font: 600 15px/1.3 ui-sans-serif, system-ui; }
+  .verdict { font-weight: 650; } .verdict.good { color: var(--up); } .verdict.bad { color: var(--down); } .verdict.meh { color: var(--wait); }
+  .evcard { border: 1px solid var(--hair); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+  .evcard summary { cursor: pointer; list-style: none; }
+  .evcard summary::-webkit-details-marker { display: none; }
+  .arrow.up { color: var(--up); } .arrow.down { color: var(--down); }
+  footer { padding: 26px 0 56px; color: var(--ink-3); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow"><a href="../index.html">FINTECH 535</a> &middot; Final project &middot; Jason Huang</p>
+  <h1>Open-Interest Chunks</h1>
+  <p class="sub">Open interest only rises when a contract is actually opened and held, so it can't be faked the way volume can. This page finds
+    <b>abnormally large, growing clusters of open interest</b> ("chunks") in options on futures, follows each one day by day, and shows what changed, newest first.
+    <b>Focus</b> shows only what clears the noise test; <b>Everything</b> shows all of it.</p>
+  <div id="demoBanner"></div>
+  <details class="card" style="margin-top:12px;padding:14px 18px" id="about"><summary style="cursor:pointer"><b>Where this stands</b> <span class="muted small">(read me first)</span></summary>
+    <div class="small" style="margin-top:8px" id="aboutBody"></div></details>
+  <div class="status" id="status"></div>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<main class="wrap">
+  <div class="split">
+    <section class="card">
+      <h2>What changed</h2>
+      <p class="small muted" style="margin:0 0 6px" id="feedNote"></p>
+      <div class="row" id="fView"></div>
+      <div class="row" id="fMarket"></div>
+      <div class="row" id="fType"></div>
+      <div class="scroll"><table class="tbl feed" id="feed"></table></div>
+    </section>
+    <section class="card detail" id="detail"></section>
+  </div>
+
+  <section class="card">
+    <h2>Market mood</h2>
+    <p class="small muted" style="margin:0 0 8px">Each square is one trading day. Color = which way <b>new</b> open interest leaned over the last 5 days
+      (teal = risk-on, orange = risk-off, gray = balanced). <b>Outlined</b> = storm (the whole market churning far more than usual).
+      <b>Underlined</b> = divergence: the price went one way while new money leaned the other (the "abnormality inside the abnormality").</p>
+    <div class="scroll" style="max-height:none"><table class="mood" id="mood"></table></div>
+    <div class="legend" id="moodLegend"></div>
+  </section>
+
+  <section class="card">
+    <h2>Event tests</h2>
+    <p class="small muted" style="margin:0 0 6px">Real moments where big positioning may have shown up before the news. For each one: what built in every market
+      in the 10 trading days before, and what happened after. These become labeled examples for training later.</p>
+    <div id="events"></div>
+  </section>
+
+  <section class="card">
+    <h2>Does it work? <span class="pill" style="vertical-align:middle">preliminary</span></h2>
+    <p class="small muted" style="margin:0 0 10px" id="testsLabel"></p>
+    <h3 style="margin:6px 0 8px;font:600 16px ui-sans-serif,system-ui">1. Does the engine behave? (mechanics)</h3>
+    <div class="grid2" id="checks"></div>
+    <h3 style="margin:16px 0 8px;font:600 16px ui-sans-serif,system-ui">2. Does it carry information? (the thesis)</h3>
+    <div class="grid2" id="thesis"></div>
+    <h3 style="margin:16px 0 8px;font:600 16px ui-sans-serif,system-ui">3. Which signals matter, and do they work together?</h3>
+    <div id="sigmap"></div>
+  </section>
+
+  <section class="card">
+    <h2>Open-interest surface</h2>
+    <p class="small muted" style="margin:0 0 6px">One market at a time: expiries down the side (now to ~6 months), distance from the current price across the top. Outlined cells belong to a
+      live chunk. Switch to 3D for moneyness &times; time &times; open interest.</p>
+    <div class="row" id="sMarket"></div>
+    <div class="row"><span id="sSide"></span><span class="sep"></span><span id="sColor"></span><span class="sep"></span><span id="sView"></span></div>
+    <div id="surfaceBox"></div>
+    <div class="legend" id="sLegend"></div>
+  </section>
+
+  <section class="card">
+    <h2>Data coverage</h2>
+    <p class="small muted" style="margin:0 0 6px">The "no gaps" check. A day LSEG is missing is filled with the average of the days around it and <b>marked estimated</b>:
+      it shows on the charts (dotted) but is never used to flag, grow, shrink or score anything.</p>
+    <div class="scroll" style="max-height:none"><table class="tbl" id="cov"></table></div>
+  </section>
+
+  <section class="card" id="thesisSec">
+    <h2>How it went vs. the thesis</h2>
+    <p class="sub small" style="margin:0 0 10px">The <a href="../thesis/index.html">thesis</a> was <i>"Footprints Before the News"</i>: people who know first leave footprints before
+      the news, and when those footprints line up, the move that follows beats what options priced in. This project tested one slice of it: footprints in
+      <b>daily open interest on options on futures</b>. Here's what held up, what didn't, and what we learned along the way.</p>
+    <div id="vsThesis"></div>
+  </section>
+
+  <section class="card">
+    <h2>How it works (every number is a setting)</h2>
+    <div id="defs" class="small"></div>
+  </section>
+</main>
+<footer class="wrap" id="foot"></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+  // ?data=nvda loads data/oi_nvda.js (a separate data set); default is data/oi_data.js
+  (function () { const p = new URLSearchParams(location.search).get("data"); document.write('<script src="data/' + (p ? "oi_" + p.replace(/[^\w-]/g, "") : "oi_data") + '.js"><\/script>'); })();
+</script>
+<script>
+(function () {
+  const D = window.OI;
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const pct = (x, d = 0) => x == null ? "-" : (x > 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
+  const big = (x) => x == null ? "-" : x >= 1e9 ? "$" + (x / 1e9).toFixed(1) + "B" : x >= 1e6 ? "$" + (x / 1e6).toFixed(0) + "M" : x >= 1e3 ? "$" + (x / 1e3).toFixed(0) + "K" : "$" + x.toFixed(0);
+  const num = (x) => x == null ? "-" : Math.round(x).toLocaleString();
+  const fmtK = (k) => Math.abs(k) < 0.1 ? k.toPrecision(3) : (+k.toFixed(4)).toString();
+  const md = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const mdy = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "2-digit" });
+  const tip = $("tip");
+  const showTip = (ev, html) => { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(innerWidth - 300, ev.clientX + 14) + "px"; tip.style.top = ev.clientY + 14 + "px"; };
+  const hideTip = () => (tip.style.opacity = 0);
+
+  if (!D) { $("tiles").innerHTML = '<div class="demo">No data yet. Run <code>python3 build.py --demo</code> (simulated) or <code>python3 fetch_oi.py --pull</code> then <code>python3 build.py</code>.</div>'; return; }
+  const C = D.chunks, E = D.events, A = D.assets;
+  const present = new Set(Object.values(C).map((c) => c.asset).concat(Object.keys(D.surfaces || {})));
+  const MK = Object.keys(A).filter((k) => present.has(k));
+  const MAIN = MK.filter((k) => !A[k].test_only);
+  const FOC = D.focus || { views: {}, cut: null };
+  const EST = new Set((D.est_days || []).map(([a, d]) => a + "|" + d));
+
+  if (D.demo) $("demoBanner").innerHTML = `<div class="demo"><b>Simulated data.</b> Planted cases to check the engine against. Run <code>fetch_oi.py</code> on your Mac to swap in real LSEG data.</div>`;
+
+  // ---------- view state ----------
+  const V = { view: "focus", win: "30", m: "ALL", t: "ALL" };
+  const winLabel = { "10": "Last 10 days", "30": "Last 30 days", "0": "All history" };
+  const shownSet = () => new Set((FOC.views[V.win] || { shown: [] }).shown);
+  const winStart = () => (FOC.views[V.win] || {}).start || "0000";
+  const isTest = (c) => A[c.asset] && A[c.asset].test_only;
+
+  // ---------- status line ----------
+  function drawStatus() {
+    const v = FOC.views[V.win] || { considered: 0, shown: [] };
+    const k = v.shown.length, n = v.considered;
+    // busy/calm: alerts per trading day in this window vs over all history
+    const allV = FOC.views["0"] || v, nDays = (D.coverage && D.coverage.days) || 60;
+    const wDays = V.win === "0" ? nDays : +V.win, rate = k / wDays, base = (allV.shown.length || 1) / nDays;
+    const mood = rate >= 1.5 * base ? "busy" : rate <= 0.67 * base ? "calm" : "normal";
+    const busy = mood === "busy";
+    const storms = MAIN.filter((a) => { const s = (D.market || {})[a]; if (!s || !s.length) return false; const l = s[s.length - 1]; return l[1] != null && l[1] >= D.cfg.storm_z; });
+    $("status").innerHTML = `<span class="pill ${busy ? "busy" : "calm"}" title="alerts per day in this window vs the long-run rate">${mood === "busy" ? "Busier than usual" : mood === "calm" ? "Calmer than usual" : "Normal"}</span>
+      <span><b class="big">Showing ${k} of ${n}</b> <span class="muted small">chunks active in the ${winLabel[V.win].toLowerCase()} &middot; the rest didn't clear the noise test</span></span>
+      <span class="small muted">Noise bar: build strength &ge; ${FOC.cut == null ? "n/a" : FOC.cut.toFixed(2)} (at most ${Math.round((D.cfg.fdr_q || 0.1) * 100)}% of what's shown should be noise) or a one-day size shock</span>
+      ${storms.length ? `<span class="small"><b>Storm today:</b> ${storms.join(", ")}</span>` : ""}`;
+  }
+
+  // ---------- about ----------
+  {
+    const R = D.research || {}, fr = (R.flow_rule || {}).all || {};
+    const missing = ["SI", "HG", "6J"].filter((k) => !present.has(k));
+    $("aboutBody").innerHTML = `<ul style="margin:0;padding-left:18px">
+      <li><b>What it does:</b> finds abnormally large, growing clusters of open interest in options on futures, follows each one daily (new &rarr; growing &rarr; shrinking &rarr; done), and lists changes newest first.</li>
+      <li><b>Data:</b> LSEG daily open interest, ${esc(D.coverage.first)} to ${esc(D.coverage.last)} (${D.coverage.days} trading days), ${MAIN.length} markets${missing.length ? ` (${missing.join(", ")} were blocked by LSEG's daily request limit and get added on the next pull)` : ""}. Gaps are filled and marked, never used.</li>
+      <li><b>What's shown:</b> only chunks that beat a noise test (the engine re-run on shuffled data) or a one-day size shock. Calm stretches show little, busy ones more.</li>
+      <li><b>Engine checks:</b> no look-ahead, stable noise bar, and fake builds planted in the real data are found (see "Does it work?").</li>
+      <li><b>Thesis so far:</b> chunks alone don't predict direction (about 50/50). What does carry information:
+        <b>(1) volatility</b>: after a chunk in focus, markets moved more than options had priced in (so chunks say <i>that</i> something is coming);
+        <b>(2) quiet vs loud builds</b>${fr.n ? `: following quiet builds and fading loud ones made ${fr.mean_return_on_risk}% per trade on risk vs ${fr.random_days_mean}% on random days (${fr.n} trades, p = ${fr.p_value})` : ""};
+        <b>(3) against the crowd</b>: chunks that disagree with their market's lean did better; and <b>(4) combining signals</b> held up on data the model never saw.
+        All preliminary: ~60 days, found while exploring, and needing new days to confirm.</li>
+      <li><b>Next:</b> the remaining markets, monthly options for ES/NQ/ZN, expired contracts (for the March&ndash;April oil events and a longer history), a news check on each chunk, then one trade a day through Sanji.</li></ul>`;
+  }
+
+  // ---------- tiles ----------
+  function drawTiles() {
+    const live = Object.values(C).filter((c) => c.state !== "DONE" && !isTest(c));
+    const sh = shownSet();
+    const newToday = E.filter((e) => e.date === D.asof && e.type === "NEW" && C[e.chunk] && !isTest(C[e.chunk]));
+    const covs = Object.entries(D.coverage.assets).filter(([k]) => !A[k] || !A[k].test_only).map(([, a]) => a.coverage || 0);
+    const estN = new Set((D.est_days || []).map((x) => x[1])).size;
+    const div = MAIN.filter((a) => { const s = (D.market || {})[a]; return s && s.length && s[s.length - 1][4]; });
+    $("tiles").innerHTML = [
+      ["In focus", sh.size, `of ${(FOC.views[V.win] || {}).considered || 0} active (${winLabel[V.win].toLowerCase()})`],
+      ["Live chunks", live.length, `${live.filter((c) => c.state === "GROWING").length} growing right now`],
+      ["New today", newToday.length, `on ${md(D.asof)}`],
+      ["Divergence now", div.length ? div.join(", ") : "none", "price one way, new money the other"],
+      ["Data coverage", covs.length ? (Math.min(...covs) * 100).toFixed(1) + "%" : "-", estN ? `${estN} estimated day${estN > 1 ? "s" : ""} (marked, not used)` : "no gaps"],
+    ].map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${esc(v)}</div><div class="d">${esc(d)}</div></div>`).join("");
+  }
+
+  // ---------- feed ----------
+  let selected = null;
+  const chips = (box, opts, key, after) => {
+    $(box).innerHTML = opts.map(([v, l]) => `<button class="chip" data-v="${v}" aria-pressed="${V[key] === v}">${esc(l)}</button>`).join("");
+    $(box).onclick = (ev) => { const b = ev.target.closest("button"); if (!b) return; V[key] = b.dataset.v; chips(box, opts, key, after); after(); };
+  };
+  const icon = { NEW: "●", GROWING: "▲", SHRINKING: "▼", DONE: "■", HOLDING: "–" };
+  const label = { NEW: "New", GROWING: "Growing", SHRINKING: "Shrinking", DONE: "Done", HOLDING: "Holding" };
+  const tagShort = { steady: "steady build", spike: "one-day spike", event: "scheduled event", roll: "roll", repeat: "repeats quarterly", gap: "data gap",
+    spread: "spread", cross: "confirmed elsewhere", quiet: "quiet build", loud: "loud build", contrarian: "against the crowd", withcrowd: "with the crowd", standout: "stands out in storm", stormnoise: "storm noise", against: "against the tide",
+    diverge: "divergence", estimated: "estimated day", preexisting: "already there" };
+  function refreshAll() { drawStatus(); drawTiles(); drawFeed(); if (typeof drawSurface === "function" && D.surfaces) drawSurface(); }
+  function drawViewChips() {
+    $("fView").innerHTML = "";
+    const v = document.createElement("span"), w = document.createElement("span");
+    v.id = "fV"; w.id = "fW"; $("fView").append(v, " ", w);
+    chips("fV", [["focus", "Focus"], ["all", "Everything"]], "view", refreshAll);
+    chips("fW", [["10", "10 days"], ["30", "30 days"], ["0", "All"]], "win", refreshAll);
+  }
+  function drawFeed() {
+    const sh = shownSet(), ws = winStart();
+    $("feedNote").innerHTML = V.view === "focus"
+      ? `Only chunks that cleared the noise test in the window, newest change first. Click a row for details. Switch to <b>Everything</b> to see all ${Object.keys(C).length}.`
+      : `Every chunk the engine is following, newest change first. Faded rows didn't clear the noise test.`;
+    const rows = E.filter((e) => { const c = C[e.chunk]; if (!c) return false;
+      if (e.date < ws) return false;
+      if (V.view === "focus" && !sh.has(c.id)) return false;
+      if (V.m === "ALL" ? isTest(c) : c.asset !== V.m) return false;
+      return V.t === "ALL" || e.type === V.t; });
+    let lastDate = null;
+    $("feed").innerHTML = `<thead><tr><th>Date</th><th>Change</th><th>Chunk</th><th class="r">Open interest</th><th class="r">Strength</th><th>Flags</th></tr></thead><tbody>` +
+      (rows.length ? rows.slice(0, 400).map((e) => {
+        const c = C[e.chunk], first = e.date !== lastDate; lastDate = e.date;
+        const fade = V.view === "all" && !sh.has(c.id) ? ' style="opacity:.55"' : "";
+        const tags = c.tags.filter((t) => !["steady", "estimated", "preexisting"].includes(t.key)).sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts)).slice(0, 2)
+          .map((t) => `<span class="tag ${t.pts > 0 ? "plus" : t.pts < 0 ? "minus" : ""}">${esc(tagShort[t.key] || t.key)}</span>`).join("");
+        const why = sh.has(c.id) ? (c.notable_why === "shock" ? "size shock" : c.notable_why === "both" ? "build + shock" : "steady build") : "";
+        return `<tr data-id="${esc(c.id)}" class="${selected === c.id ? "sel" : ""}"${fade}>
+          <td class="small ${first ? "" : "muted"}">${first ? md(e.date) : ""}</td>
+          <td><span class="ev ${e.type}">${icon[e.type]} ${label[e.type]}</span></td>
+          <td><b>${esc(c.asset)}</b> ${esc(mdy(c.expiry))} ${c.cp === "P" ? "puts" : "calls"} <span class="muted small">${c.strikes.map(fmtK).join(", ")}</span>${why ? `<div class="small" style="color:var(--accent)">${why}${c.notional ? " · " + big(c.notional) : ""}</div>` : ""}</td>
+          <td class="r">${num(e.size)}</td>
+          <td class="r">${c.strength.toFixed(2)}</td>
+          <td>${tags}</td></tr>`;
+      }).join("") : `<tr><td colspan="6" class="muted">${V.view === "focus" ? "Nothing cleared the noise test in this window. That's the calm case: switch to Everything to see what the engine is following." : "Nothing matches these filters."}</td></tr>`) + "</tbody>";
+    $("feed").querySelectorAll("tbody tr[data-id]").forEach((tr) => tr.onclick = () => { selected = tr.dataset.id; drawFeed(); drawDetail(); sAsset = C[selected].asset; drawSurfaceControls(); drawSurface(); });
+  }
+
+  // ---------- detail ----------
+  function drawDetail() {
+    const c = C[selected];
+    if (!c) { $("detail").innerHTML = '<h2>Chunk details</h2><p class="muted small">Click a row in the feed.</p>'; return; }
+    const a = A[c.asset], sh = shownSet().has(c.id);
+    const why = c.notable_why === "shock" ? "a one-day size shock" : c.notable_why === "both" ? "a steady build and a size shock" : c.notable_why === "build" ? "a steady build" : null;
+    $("detail").innerHTML = `
+      <p class="eyebrow" style="margin:0">${esc(a.area)} &middot; ${esc(a.name)}</p>
+      <h3>${esc(c.asset)} ${esc(mdy(c.expiry))} ${c.cp === "P" ? "puts" : "calls"} at ${c.strikes.map(fmtK).join(", ")}</h3>
+      <div style="margin-top:6px"><span class="ev ${c.state}">${icon[c.state]} ${label[c.state]}</span>
+        <span class="muted small">${c.state === "DONE" ? esc(c.done_reason) : `score ${c.score}/100`}</span>
+        ${sh ? `<span class="pill calm" style="margin-left:6px">in focus</span>` : `<span class="pill" style="margin-left:6px">below the noise bar</span>`}</div>
+      <div class="kv">
+        <div>Read</div><div><b>${esc(c.read)}</b></div>
+        <div>Why it's here</div><div>${why ? `Cleared the noise test with ${why}${c.notable_days.length ? ` (first on ${md(c.notable_days[0])})` : ""}.` : "Followed, but hasn't cleared the noise test."}
+          Build strength ${c.strength.toFixed(2)}${FOC.cut != null ? ` vs the bar ${FOC.cut.toFixed(2)}` : ""}.</div>
+        <div>Who's behind it</div><div>${esc(c.buyer_hint)}</div>
+        <div>Size now</div><div>${num(c.size)} contracts${c.notional ? ` &middot; ${big(c.notional)} notional` : ""} &middot; peak ${num(c.peak)}</div>
+        <div>Growth</div><div>${pct(c.g1, 1)} on the day &middot; ${pct(c.g5)} over 5 days</div>
+        <div>Where</div><div>${c.m_center > 0 ? "+" : ""}${c.m_center.toFixed(1)}% from the price when it appeared &middot; ${c.dte} days to expiry</div>
+        <div>Spotted</div><div>${md(c.created)} &middot; ${c.why === "abnormal build" ? "building far faster than its normal day-to-day wiggle" : `its strikes held ${c.off}x what the curve expects there`}</div>
+        <div>Crowd</div><div>${c.lean == null ? "-" : `while it built, new money in ${esc(c.asset)} leaned ${c.lean > 0 ? "risk-on" : "risk-off"} (${Math.abs(c.lean * 100).toFixed(0)}%)`}${c.storm_days.length ? ` &middot; storm on ${c.storm_days.map(md).join(", ")}` : ""}</div>
+        <div>News</div><div class="muted">${esc(c.news)}</div>
+      </div>
+      <div id="dChart"></div>
+      <div style="margin-top:8px">${c.tags.length ? c.tags.map((t) => `<div class="small" style="margin:3px 0"><span class="tag ${t.pts > 0 ? "plus" : t.pts < 0 ? "minus" : ""}">${t.pts > 0 ? "+" : ""}${t.pts}</span>${esc(t.text)}</div>`).join("") : '<span class="muted small">No edge-case flags.</span>'}</div>
+      <div class="note"><b>Trade idea (not live yet):</b> ${esc(c.idea)}</div>`;
+    drawSeries(c);
+  }
+  function drawSeries(c) {
+    const box = $("dChart"), pts = c.series.filter((p) => p[1] != null);
+    if (pts.length < 2) { box.innerHTML = '<p class="small muted">Not enough days to chart yet.</p>'; return; }
+    const W = 420, H = 160, ml = 52, mr = 10, mt = 16, mb = 22, pw = W - ml - mr, ph = H - mt - mb;
+    const ds = c.series.map((p) => p[0]), vs = pts.map((p) => p[1]);
+    const hi = Math.max(...vs) * 1.1;
+    const X = (d) => ml + (ds.indexOf(d) / Math.max(1, ds.length - 1)) * pw, Y = (v) => mt + ph - (v / hi) * ph;
+    box.innerHTML = "";
+    const svg = el("svg", { width: "100%", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Open interest of this chunk over time" }, box);
+    [0, hi / 2, hi].forEach((t) => { el("line", { x1: ml, x2: W - mr, y1: Y(t), y2: Y(t), stroke: css("--grid") }, svg);
+      el("text", { x: ml - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 10, fill: css("--ink-3") }, svg).textContent = num(t); });
+    const nd = new Set(c.notable_days);
+    c.series.forEach((p) => { if (nd.has(p[0])) el("rect", { x: X(p[0]) - pw / ds.length / 2, y: mt, width: Math.max(2, pw / ds.length), height: ph, fill: css("--accent"), opacity: 0.1 }, svg); });
+    // solid line through real days; estimated days drawn dotted
+    let d = "", prev = null;
+    c.series.forEach((p) => { if (p[1] == null) { prev = null; return; }
+      if (p[2]) { if (prev) el("line", { x1: X(prev[0]), y1: Y(prev[1]), x2: X(p[0]), y2: Y(p[1]), stroke: css("--accent"), "stroke-width": 2, "stroke-dasharray": "2 3" }, svg); prev = p; return; }
+      if (prev && prev[2]) el("line", { x1: X(prev[0]), y1: Y(prev[1]), x2: X(p[0]), y2: Y(p[1]), stroke: css("--accent"), "stroke-width": 2, "stroke-dasharray": "2 3" }, svg);
+      d += (d && prev && !prev[2] ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); prev = p; });
+    el("path", { d, fill: "none", stroke: css("--accent"), "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    c.series.forEach((p) => { if (p[1] != null && p[2]) el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3.5, fill: css("--surface"), stroke: css("--accent-2"), "stroke-width": 1.5 }, svg);
+      if (p[1] == null) el("line", { x1: X(p[0]), x2: X(p[0]), y1: mt, y2: mt + ph, stroke: css("--accent-2"), "stroke-dasharray": "2 3" }, svg); });
+    el("text", { x: ml, y: H - 5, "font-size": 10, fill: css("--ink-3") }, svg).textContent = md(ds[0]);
+    el("text", { x: W - mr, y: H - 5, "text-anchor": "end", "font-size": 10, fill: css("--ink-3") }, svg).textContent = md(ds[ds.length - 1]);
+    if (nd.size) el("text", { x: ml + 4, y: mt - 4, "font-size": 10, fill: css("--accent") }, svg).textContent = "shaded = above the noise bar";
+    const hit = el("rect", { x: ml, y: mt, width: pw, height: ph, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", (ev) => { const r = svg.getBoundingClientRect(), i = Math.round(((ev.clientX - r.left) * W / r.width - ml) / pw * (ds.length - 1));
+      const p = c.series[Math.max(0, Math.min(ds.length - 1, i))];
+      showTip(ev, `<b>${md(p[0])}</b><br>${p[1] == null ? "no data that day" : num(p[1]) + " contracts"}${p[2] ? "<br><i>estimated (LSEG was missing this day); not used</i>" : ""}${nd.has(p[0]) ? "<br>above the noise bar" : ""}`); });
+    hit.addEventListener("mouseleave", hideTip);
+  }
+
+  // ---------- market mood ----------
+  function drawMood() {
+    const M = D.market || {};
+    const days = [...new Set(MAIN.flatMap((a) => (M[a] || []).map((r) => r[0])))].sort().slice(-45);
+    const lean = (l) => { if (l == null) return css("--grid"); const t = Math.min(1, Math.abs(l) / 0.6);
+      const base = l > 0 ? css("--accent") : css("--accent-2"); return `color-mix(in srgb, ${base} ${Math.round(15 + 85 * t)}%, ${css("--surface-2")})`; };
+    $("mood").innerHTML = `<tbody>` + MAIN.concat(MK.filter((k) => A[k].test_only)).map((a) => {
+      const by = Object.fromEntries((M[a] || []).map((r) => [r[0], r]));
+      const cells = days.map((d) => { const r = by[d]; if (!r) return `<i style="background:transparent"></i>`;
+        const cls = [(r[1] != null && r[1] >= D.cfg.storm_z) ? "st" : "", r[4] ? "dv" : ""].join(" ");
+        return `<i class="${cls}" style="background:${lean(r[2])}" data-tip="<b>${a} ${md(d)}</b><br>${r[2] == null ? "no lean" : "new money " + (r[2] > 0 ? "risk-on" : "risk-off") + " " + Math.abs(r[2] * 100).toFixed(0) + "%"}<br>churn ${r[1] == null ? "-" : r[1].toFixed(1) + " robust z"}${r[1] != null && r[1] >= D.cfg.storm_z ? " (storm)" : ""}<br>price ${r[3] == null ? "-" : (r[3] > 0 ? "+" : "") + r[3].toFixed(1) + "% over 5 days"}${r[4] ? "<br><b>divergence</b>" : ""}${EST.has(a + "|" + d) ? "<br><i>estimated day</i>" : ""}"></i>`; }).join("");
+      return `<tr><td><b>${a}</b></td><td class="muted small">${esc(A[a].name)}</td><td><div class="cells">${cells}</div></td></tr>`; }).join("") + `</tbody>`;
+    $("mood").querySelectorAll("i[data-tip]").forEach((i) => { i.onmousemove = (ev) => showTip(ev, i.dataset.tip); i.onmouseleave = hideTip; });
+    $("moodLegend").innerHTML = days.length ? `<span class="muted">${md(days[0])} &rarr; ${md(days[days.length - 1])}</span>
+      <span><i style="background:${css("--accent")}"></i>risk-on lean</span><span><i style="background:${css("--surface-2")}"></i>balanced</span>
+      <span><i style="background:${css("--accent-2")}"></i>risk-off lean</span><span><i style="outline:2px solid ${css("--ink")};outline-offset:-2px"></i>storm</span>
+      <span><i style="box-shadow:inset 0 -4px 0 ${css("--ink")}"></i>divergence</span>` : "";
+  }
+
+  // ---------- events ----------
+  function drawEvents() {
+    const R = D.research || {}, evs = R.events || [];
+    if (!evs.length) { $("events").innerHTML = '<p class="muted small">No events yet.</p>'; return; }
+    const arrow = (x) => x == null ? "" : x > 0 ? '<span class="arrow up">▲ up</span>' : '<span class="arrow down">▼ down</span>';
+    $("events").innerHTML = evs.map((ev, i) => {
+      const head = `<b>${esc(ev.title)}</b> <span class="muted small">${md(ev.date)} ${ev.date.slice(0, 4)} &middot; ${esc(ev.source)}</span>`;
+      if (ev.status !== "tested") return `<div class="evcard">${head}<div class="small" style="margin-top:4px">${esc(ev.what)}</div>
+        <div class="small warn" style="margin-top:4px">${esc(ev.status)}. Expected: ${Object.entries(ev.expect).map(([a, x]) => `${a} ${x > 0 ? "up" : "down"}`).join(", ")}.</div></div>`;
+      const rows = Object.entries(ev.markets).filter(([a]) => A[a]).sort((x, y) => (y[1].expect != null) - (x[1].expect != null));
+      let right = 0, wrong = 0;
+      rows.forEach(([, m]) => { right += m.pointing_right || 0; wrong += m.pointing_wrong || 0; });
+      const verdict = right + wrong === 0 ? '<span class="verdict meh">nothing strong built in the expected markets</span>'
+        : right > wrong * 1.5 ? `<span class="verdict good">mostly pointed the right way (${right} vs ${wrong})</span>`
+        : wrong > right * 1.5 ? `<span class="verdict bad">mostly pointed the wrong way (${right} vs ${wrong})</span>` : `<span class="verdict meh">mixed (${right} right, ${wrong} wrong)</span>`;
+      return `<details class="evcard"${i === evs.findIndex((e) => e.status === "tested") ? " open" : ""}><summary>${head}<div class="small" style="margin-top:3px">Strong chunks in the markets it should hit: ${verdict}</div></summary>
+        <div class="small" style="margin:6px 0">${esc(ev.what)} Window: ${md(ev.window[0])}&ndash;${md(ev.window[1])}.</div>
+        <table class="tbl"><thead><tr><th>Market</th><th>Expected</th><th class="r">Built</th><th class="r">Strong right / wrong</th><th class="r">In focus</th><th>Mood before</th><th class="r">After 1d</th><th class="r">After 5d</th><th>Strongest builds</th></tr></thead><tbody>` +
+        rows.map(([a, m]) => `<tr><td><b>${a}</b></td><td>${arrow(m.expect) || '<span class="muted small">-</span>'}</td><td class="r">${m.n_built}</td>
+          <td class="r">${m.expect ? `${m.pointing_right} / ${m.pointing_wrong}` : "-"}</td><td class="r">${m.n_notable}</td>
+          <td class="small">${m.lean == null ? "-" : (m.lean > 0 ? "risk-on " : "risk-off ") + Math.abs(m.lean * 100).toFixed(0) + "%"}${m.storm_days.length ? ` &middot; storm ×${m.storm_days.length}` : ""}${m.diverge_days.length ? ` &middot; <b>divergence ×${m.diverge_days.length}</b>` : ""}</td>
+          <td class="r">${m.move_1d == null ? "-" : (m.move_1d > 0 ? "+" : "") + m.move_1d.toFixed(1) + "%"}</td><td class="r">${m.move_5d == null ? "-" : (m.move_5d > 0 ? "+" : "") + m.move_5d.toFixed(1) + "%"}</td>
+          <td class="small">${m.chunks.filter((b) => b.strength >= 2.5).slice(0, 3).map((b) => `<a href="#" data-id="${esc(b.id)}">${esc(b.id)}</a> ${b.strength.toFixed(1)}${b.hit === true ? " ✓" : b.hit === false ? " ✗" : ""}`).join("<br>") || '<span class="muted">-</span>'}</td></tr>`).join("") + `</tbody></table></details>`;
+    }).join("");
+    $("events").querySelectorAll("a[data-id]").forEach((x) => x.onclick = (ev) => { ev.preventDefault(); if (!C[x.dataset.id]) return; selected = x.dataset.id; drawDetail(); drawFeed(); $("detail").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  }
+
+  // ---------- tests ----------
+  function drawTests() {
+    const R = D.research || {}, K = D.checks;
+    $("testsLabel").textContent = R.label || "";
+    const box = (title, body, verdict) => `<div class="box"><h4>${title}</h4>${verdict ? `<div class="small" style="margin-bottom:6px">${verdict}</div>` : ""}<div class="small">${body}</div></div>`;
+    const v = (cls, t) => `<span class="verdict ${cls}">${t}</span>`;
+    const ck = [];
+    if (K) {
+      const la = K.look_ahead || [];
+      const bad = la.reduce((s, x) => s + x.mismatches, 0);
+      ck.push(box("No look-ahead", la.map((x) => `Cut off at ${md(x.cutoff)}: ${x.chunks_by_then} chunks, ${x.mismatches} differ from the full run`).join("<br>"),
+        bad ? v("bad", "Fails: the backtest would be peeking") : v("good", "Passes: the engine only uses what was known that day")));
+      const cs = K.cut_stability || {};
+      ck.push(box("Is the noise bar stable?", `All shuffled runs: ${cs.all_runs} &middot; first half: ${cs.first_half} &middot; second half: ${cs.second_half}<br>Chunks shown: ${cs.shown_all} / ${cs.shown_first_half} / ${cs.shown_second_half}`,
+        Math.abs((cs.first_half || 0) - (cs.second_half || 0)) < 0.2 ? v("good", "Stable") : v("meh", "Moves a bit; more shuffled runs would help")));
+      const pl = K.planted || [];
+      if (pl.length) ck.push(box("Plant-and-find (fake builds in real data)", `<table class="tbl"><thead><tr><th>Shape</th><th class="r">Size</th><th class="r">Caught</th><th class="r">In focus</th><th class="r">Days</th></tr></thead><tbody>` +
+        pl.map((p) => `<tr><td>${esc(p.shape || "over 5 days")}</td><td class="r">${p.level_pct_of_market}% of mkt</td><td class="r">${p.found}/${p.planted}</td><td class="r">${p.notable}</td><td class="r">${p.median_days_to_notable ?? p.median_days_to_find ?? "-"}</td></tr>`).join("") + `</tbody></table>`,
+        "Size = share of the market's total open interest. Days = median trading days from the start of the build until it showed up."));
+    } else ck.push(box("Engine checks", "Run <code>python3 checks.py</code>, then <code>python3 build.py</code>, to fill this in.", ""));
+    $("checks").innerHTML = ck.join("");
+    const th = [];
+    const dirBox = (key, title) => { const d = R[key] || {}; const rows = Object.entries(d);
+      if (!rows.length) return; const h10 = d["10"] || d["5"] || {};
+      const verdict = h10.p_value == null ? v("meh", h10.note || "not enough data") : h10.p_value < 0.05 ? v("good", `Better than random days (p = ${h10.p_value})`) : v("meh", `No edge yet (p = ${h10.p_value})`);
+      th.push(box(title, `<table class="tbl"><thead><tr><th>After</th><th class="r">n</th><th class="r">Avg move its way</th><th class="r">Random days</th><th class="r">Hit rate</th><th class="r">p</th></tr></thead><tbody>` +
+        rows.map(([h, x]) => `<tr><td>${h} days</td><td class="r">${x.n}</td><td class="r">${x.mean_signed_ret == null ? "-" : x.mean_signed_ret.toFixed(2) + "%"}</td><td class="r">${x.random_days_mean == null ? "-" : x.random_days_mean.toFixed(2) + "%"}</td><td class="r">${x.hit_rate == null ? "-" : (x.hit_rate * 100).toFixed(0) + "%"}</td><td class="r">${x.p_value ?? "-"}</td></tr>`).join("") + `</tbody></table>` +
+        (h10.hoeffding ? `<div style="margin-top:6px">Hoeffding go/no-go (95%): hit rate is at least ${(h10.hoeffding.lower_bound * 100).toFixed(0)}% &rarr; ${h10.hoeffding.go ? v("good", "go") : v("meh", "not yet")}${h10.hoeffding.n_needed_if_rate_holds ? ` (would need ~${num(h10.hoeffding.n_needed_if_rate_holds)} chunks at this rate)` : ""}</div>` : ""), verdict)); };
+    dirBox("direction_notable", "Direction: chunks in focus (entry the morning after they cleared the bar)");
+    dirBox("direction_all", "Direction: every chunk (entry the morning after it appeared)");
+    const spBox = (key, title) => { const s = R[key]; if (!s) return;
+      if (s.note) { th.push(box(title, esc(s.note), v("meh", "not enough trades"))); return; }
+      th.push(box(title, `${s.n} trades, held ${s.hold_days} trading days, priced with real option settles.<br>
+        Average return on risk: <b>${s.mean_return_on_risk}%</b> vs <b>${s.random_days_mean}%</b> for the same spread on random days (p = ${s.p_value}).<br>
+        Win rate ${(s.win_rate * 100).toFixed(0)}%${s.hoeffding ? ` &middot; Hoeffding lower bound ${(s.hoeffding.lower_bound * 100).toFixed(0)}%` : ""}.<br>
+        The opposite spread (fading the chunk): ${s.fade_mean_return_on_risk}% average.`,
+        s.p_value < 0.05 ? v("good", "Beats random days") : s.fade_mean_return_on_risk > s.mean_return_on_risk ? v("bad", "Fading did better: these may be sellers, not buyers") : v("meh", "No edge yet"))); };
+    spBox("spread_notable", "Credit spread with the chunk: chunks in focus");
+    spBox("spread_all", "Credit spread with the chunk: every chunk");
+    const fr = R.flow_rule;
+    if (fr && fr.all && !fr.all.note) {
+      const a = fr.all, h1 = fr.first_half || {}, h2 = fr.second_half || {};
+      const line = (x) => x.note ? esc(x.note) : `${x.n} trades: <b>${x.mean_return_on_risk}%</b> vs ${x.random_days_mean}% random (p = ${x.p_value}), win ${(x.win_rate * 100).toFixed(0)}%`;
+      th.unshift(box("Lead: follow quiet builds, fade loud ones",
+        `<b>Quiet build</b> = open interest grew while the options got cheaper than the rest of the market (vol eased). <b>Loud build</b> = it grew while someone paid up.
+         The rule sells a credit spread with quiet builds and against loud ones (${fr.n_quiet} quiet, ${fr.n_loud} loud chunks).<br>
+         All: ${line(a)}<br>Before ${md(fr.split_date)}: ${line(h1)}<br>From ${md(fr.split_date)}: ${line(h2)}<br>
+         ${a.hoeffding ? `Hoeffding lower bound on the win rate: ${(a.hoeffding.lower_bound * 100).toFixed(0)}% &rarr; ${a.hoeffding.go ? v("good", "go") : v("meh", "not yet")}` : ""}
+         <div class="note" style="margin-top:6px">Found <i>after</i> looking at this data (the first guess, the reverse, failed), so treat it as a lead to confirm on new days, not proof.
+         Implied vol is backed out of every option's settle price (Black-76), so it works for every market.</div>`,
+        a.p_value < 0.05 ? v("good", "Promising: beats random days") : v("meh", "No edge yet")));
+    }
+    if (R.vol_all && !R.vol_all.note) {
+      const row = (lab, x) => !x ? "" : x.note ? `<tr><td>${lab}</td><td colspan="4" class="muted">${esc(x.note)}</td></tr>` :
+        `<tr><td>${lab}</td><td class="r">${x.n}</td><td class="r"><b>${x.after_chunk.toFixed(2)}</b></td><td class="r">${x.random_days.toFixed(2)}</td><td class="r">${x.p_value}</td></tr>`;
+      const f = R.vol_focus || {};
+      th.unshift(box("Volatility: chunks say <i>that</i> something's coming, not which way",
+        `How much the future actually moved over the next ${R.vol_all.days} trading days, divided by what at-the-money options priced in that morning (1.00 = moved exactly as priced).
+         <table class="tbl" style="margin-top:6px"><thead><tr><th></th><th class="r">n</th><th class="r">After chunk</th><th class="r">Random days</th><th class="r">p</th></tr></thead><tbody>
+         ${row("Chunks in focus", R.vol_focus)}${row("Every chunk", R.vol_all)}${row("Quiet builds", R.vol_quiet)}${row("Loud builds", R.vol_loud)}</tbody></table>
+         <div class="note" style="margin-top:6px">Read: after a chunk in focus, markets moved more than options priced; after quiet builds, less. That fits the trades: be careful selling premium into a chunk in focus, and selling premium alongside a quiet build is the comfortable side.</div>`,
+        f.p_value != null && f.p_value < 0.05 ? v("good", `Chunks in focus: moved ${Math.round((f.after_chunk / f.random_days - 1) * 100)}% more than random days (p = ${f.p_value})`) : v("meh", "No clear effect yet")));
+    }
+    const mg = R.magnet || {};
+    th.push(box("Magnet: does price end near the chunk?", mg.note ? esc(mg.note) : `${mg.n} chunks expired inside the data: price ended closer to the chunk ${(mg.chunk_closer_rate * 100).toFixed(0)}% of the time vs ${(mg.comparable_strikes_rate * 100).toFixed(0)}% for comparable strikes.`,
+      mg.note ? v("meh", "Can't test yet") : ""));
+    $("thesis").innerHTML = th.join("");
+    drawSignalMap(R.signal_map);
+  }
+  function drawSignalMap(S) {
+    if (!S) { $("sigmap").innerHTML = '<p class="muted small">Not computed yet.</p>'; return; }
+    const ys = Object.keys(S.outcomes);
+    const cell = (x) => { if (!x) return '<td class="r muted">-</td>';
+      const t = Math.min(1, Math.abs(x.rho) / 0.45), base = x.rho > 0 ? css("--accent") : css("--accent-2");
+      const bg = x.p < 0.05 ? `color-mix(in srgb, ${base} ${Math.round(18 + 60 * t)}%, transparent)` : "transparent";
+      return `<td class="r" style="background:${bg}" title="rank correlation ${x.rho}, p = ${x.p}, n = ${x.n}">${x.p < 0.05 ? "<b>" : ""}${x.rho > 0 ? "+" : ""}${x.rho.toFixed(2)}${x.p < 0.05 ? "</b>" : ""}<span class="muted small"> ${x.p < 0.01 ? "**" : x.p < 0.05 ? "*" : ""}</span></td>`; };
+    const order = Object.keys(S.signals).sort((a, b) => Math.max(...ys.map((y) => S.corr[b][y] ? Math.abs(S.corr[b][y].rho) * (S.corr[b][y].p < 0.05) : 0)) - Math.max(...ys.map((y) => S.corr[a][y] ? Math.abs(S.corr[a][y].rho) * (S.corr[a][y].p < 0.05) : 0)));
+    const comb = ys.map((y) => { const o = S.combined[y] || []; if (!o.length) return "";
+      const ok = o.every((x) => x.p < 0.05);
+      return `<tr><td>${esc(S.outcomes[y])}</td>${o.map((x) => `<td class="r">${x.rank_corr > 0 ? "+" : ""}${x.rank_corr.toFixed(2)} <span class="muted small">(p ${x.p}, n ${x.n_test})</span></td>`).join("")}<td>${ok ? '<span class="verdict good">holds on unseen data</span>' : '<span class="verdict meh">not consistent</span>'}</td></tr>`; }).join("");
+    const cc = S.crowd_check || {};
+    $("sigmap").innerHTML = `<div class="grid2" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+      <div class="box"><h4>Signal map (${S.n} chunks)</h4><div class="small muted" style="margin-bottom:6px">Rank correlation between each signal and what happened next. Teal = more of this signal goes with a higher number in that column (moved its way, moved more than priced, spread made more); orange = lower.
+        Bold with * = unlikely to be chance (p &lt; 0.05, ** p &lt; 0.01, shuffle test).</div>
+        <table class="tbl"><thead><tr><th>Signal</th>${ys.map((y) => `<th class="r">${esc(S.outcomes[y])}</th>`).join("")}</tr></thead><tbody>
+        ${order.map((f) => `<tr><td>${esc(S.signals[f])}</td>${ys.map((y) => cell(S.corr[f][y])).join("")}</tr>`).join("")}</tbody></table></div>
+      <div>
+        <div class="box"><h4>Do they work together?</h4><div class="small">A simple combined score (ridge regression on all the signals) is fit on one half of the dates and scored on the other half it never saw, then swapped
+          (split at ${md(S.split_date)}). Rank correlation between the score and what actually happened on the unseen half:</div>
+          <table class="tbl" style="margin-top:6px"><thead><tr><th>Outcome</th><th class="r">Fit early, test late</th><th class="r">Fit late, test early</th><th></th></tr></thead><tbody>${comb}</tbody></table>
+          <div class="note" style="margin-top:6px">Combining signals beats any single one on data it hadn't seen. But the weights shift between the two halves, so the page uses the signals that held up on their own (quiet/loud, crowd) as readable flags rather than a black-box score. With more days the combined score can take over.</div></div>
+        <div class="box" style="margin-top:12px"><h4>Strongest single signal: go against the crowd</h4><div class="small">Chunks that <b>disagree</b> with which way new money in their market was leaning did better; ones that agree did worse. Is it just the falling market? Checked inside each group (rank correlation with spread P&amp;L, negative = against the crowd wins):
+          <div style="margin-top:4px">${Object.entries(cc).map(([k, x]) => `<span class="tag ${x < 0 ? "plus" : "minus"}">${esc(k)} ${x > 0 ? "+" : ""}${x.toFixed(2)}</span>`).join(" ")}</div>
+          It holds for risk-on and risk-off chunks alike and in most markets (not ES so far).</div></div>
+        ${S.overlap.length ? `<div class="box" style="margin-top:12px"><h4>Signals that overlap</h4><div class="small">${S.overlap.map(([a, b, r]) => `${esc(S.signals[a])} &harr; ${esc(S.signals[b])} (${r > 0 ? "+" : ""}${r})`).join("<br>")}<div class="muted" style="margin-top:4px">Overlapping signals partly measure the same thing, so they shouldn't be counted twice.</div></div></div>` : ""}
+      </div></div>`;
+  }
+
+  // ---------- surface ----------
+  let sAsset = MAIN[0];
+  { const sh = [...shownSet()]; if (sh.length && C[sh[0]]) sAsset = C[sh[0]].asset; }
+  let sSide = "B", sView = "heat", sColor = "off";
+  function drawSurfaceControls() {
+    $("sMarket").innerHTML = MK.map((k) => `<button class="chip" data-v="${k}" aria-pressed="${sAsset === k}">${k} <span class="muted" style="font-weight:500">${esc(A[k].name)}</span></button>`).join("");
+    $("sSide").innerHTML = [["C", "Calls"], ["P", "Puts"], ["B", "Both"]].map(([v, l]) => `<button class="chip" data-s="${v}" aria-pressed="${sSide === v}">${l}</button>`).join(" ");
+    $("sColor").innerHTML = [["off", "Unusual (x fair curve)"], ["oi", "Open interest"]].map(([v, l]) => `<button class="chip" data-c="${v}" aria-pressed="${sColor === v}">${l}</button>`).join(" ");
+    $("sView").innerHTML = [["heat", "Heat map"], ["3d", "3D"]].map(([v, l]) => `<button class="chip" data-w="${v}" aria-pressed="${sView === v}">${l}</button>`).join(" ");
+  }
+  $("sMarket").onclick = (ev) => { const b = ev.target.closest("button"); if (!b) return; sAsset = b.dataset.v; drawSurfaceControls(); drawSurface(); };
+  $("sSide").onclick = (ev) => { const b = ev.target.closest("button"); if (!b) return; sSide = b.dataset.s; drawSurfaceControls(); drawSurface(); };
+  $("sColor").onclick = (ev) => { const b = ev.target.closest("button"); if (!b) return; sColor = b.dataset.c; drawSurfaceControls(); drawSurface(); };
+  $("sView").onclick = (ev) => { const b = ev.target.closest("button"); if (!b) return; sView = b.dataset.w; drawSurfaceControls(); drawSurface(); };
+  const ramp = () => ["--h0", "--h1", "--h2", "--h3", "--h4", "--h5"].map(css);
+  function grid(S) {
+    const n = S.expiries.length, m = S.buckets.length, z = [];
+    for (let i = 0; i < n; i++) { z.push([]); for (let j = 0; j < m; j++) z[i].push((sSide !== "P" ? S.C[i][j] : 0) + (sSide !== "C" ? S.P[i][j] : 0)); }
+    return z;
+  }
+  function drawSurface() {
+    const S = D.surfaces[sAsset], box = $("surfaceBox");
+    if (!S) { box.innerHTML = '<p class="muted">No data for this market.</p>'; return; }
+    const sh = shownSet();
+    const z = grid(S), marks = S.marks.filter((k) => (sSide === "B" || k.cp === sSide) && (V.view === "all" || sh.has(k.chunk)));
+    const max = Math.max(1, ...z.flat());
+    if (sView === "3d") return draw3d(S, z, marks);
+    const R = ramp(), O = ["--o0", "--o1", "--o2", "--o3", "--o4", "--o5"].map(css);
+    const offAt = (i, j) => Math.max(sSide !== "P" ? S.offC[i][j] : 0, sSide !== "C" ? S.offP[i][j] : 0);
+    const OI_CUTS = [0.04, 0.12, 0.3, 0.55, 0.8], OFF_CUTS = [1.3, 1.8, 2.5, 4, 7];
+    const colOf = (v, i, j) => {
+      if (sColor === "off") { const o = offAt(i, j); let k = 0; while (k < 5 && o >= OFF_CUTS[k]) k++; return O[k]; }
+      if (v <= 0) return R[0]; let k = 0; while (k < 4 && v / max >= OI_CUTS[k + 1]) k++; return R[k + 1];
+    };
+    const cw = 30, ch = 24, ml = 118, mt = 30, W = ml + S.buckets.length * cw + 10, H = mt + S.expiries.length * ch + 8;
+    box.innerHTML = '<div class="heat"></div>';
+    const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${sAsset} open interest by expiry and moneyness` }, box.firstChild);
+    S.buckets.forEach((b, j) => { if (j % 2 === 0 || b === 0) { const t = el("text", { x: ml + j * cw + cw / 2, y: mt - 10, "text-anchor": "middle", "font-size": 10.5, fill: b === 0 ? css("--ink") : css("--ink-3"), "font-weight": b === 0 ? 700 : 400 }, svg); t.textContent = b === 0 ? "ATM" : (b > 0 ? "+" : "") + b + "%"; } });
+    S.expiries.forEach((e, i) => { el("text", { x: ml - 8, y: mt + i * ch + ch / 2 + 4, "text-anchor": "end", "font-size": 11, fill: css("--ink-2") }, svg).textContent = `${mdy(e)} · ${S.dte[i]}d`; });
+    const markSet = {}; marks.forEach((k) => (markSet[k.i + "," + k.j] = (markSet[k.i + "," + k.j] || []).concat(k.chunk)));
+    z.forEach((row, i) => row.forEach((v, j) => {
+      const r = el("rect", { x: ml + j * cw + 1, y: mt + i * ch + 1, width: cw - 2, height: ch - 2, rx: 3, fill: colOf(v, i, j) }, svg);
+      const offs = Math.max(sSide !== "P" ? S.offC[i][j] : 0, sSide !== "C" ? S.offP[i][j] : 0);
+      const ids = markSet[i + "," + j];
+      r.addEventListener("mousemove", (ev) => showTip(ev, `<b>${sAsset} ${mdy(S.expiries[i])}</b> &middot; ${S.buckets[j] > 0 ? "+" : ""}${S.buckets[j]}% from the price<br>${num(v)} contracts open${offs ? `<br>${offs.toFixed(1)}x what the curve expects` : ""}${ids ? `<br><b>Chunk:</b> ${esc(ids.join(", "))}` : ""}`));
+      r.addEventListener("mouseleave", hideTip);
+      if (ids) { r.style.cursor = "pointer"; r.addEventListener("click", () => { selected = ids[0]; drawFeed(); drawDetail(); }); }
+    }));
+    marks.forEach((k) => el("rect", { x: ml + k.j * cw + 0.5, y: mt + k.i * ch + 0.5, width: cw - 1, height: ch - 1, rx: 3.5, fill: "none", stroke: css("--ink"), "stroke-width": 2.5, "pointer-events": "none" }, svg));
+    el("line", { x1: ml + (S.buckets.length - 1) / 2 * cw + cw / 2, x2: ml + (S.buckets.length - 1) / 2 * cw + cw / 2, y1: mt - 4, y2: H - 6, stroke: css("--ink-3"), "stroke-dasharray": "2 3" }, svg);
+    const px = S.und >= 100 ? S.und.toFixed(2) : S.und >= 1 ? S.und.toFixed(3) : S.und.toPrecision(4);
+    $("sLegend").innerHTML = (sColor === "off"
+      ? `<span>Open interest vs the fair curve:</span>${O.map((c, i) => `<span><i style="background:${c}"></i>${i === 0 ? "normal" : "≥" + OFF_CUTS[i - 1] + "x"}</span>`).join("")}`
+      : `<span>Open interest (share of the biggest cell):</span>${R.map((c, i) => `<span><i style="background:${c}"></i>${i === 0 ? "none" : i === 5 ? "most" : ""}</span>`).join("")}`) +
+      `<span><i style="background:transparent;border:2.5px solid ${css("--ink")}"></i>${V.view === "all" ? "live chunk" : "chunk in focus"}</span><span class="muted">Futures price ${px} &middot; bucket = ${A[sAsset].bin_pct}%</span>`;
+  }
+  let plotlyLoading = null;
+  function draw3d(S, z, marks) {
+    const box = $("surfaceBox");
+    box.innerHTML = '<div id="plot3d"><p class="muted small" style="padding:20px">Loading the 3D view&hellip;</p></div>';
+    const go = () => {
+      const x = S.buckets, y = S.dte;
+      const ink = css("--ink-2"), grid = css("--grid");
+      const traces = [{ type: "surface", x, y, z, colorscale: ramp().map((c, i) => [i / 5, c]), showscale: false, opacity: 0.95,
+        hovertemplate: "%{x}% from price<br>%{y} days to expiry<br>%{z:,.0f} contracts<extra></extra>" }];
+      if (marks.length) traces.push({ type: "scatter3d", mode: "markers", x: marks.map((k) => x[k.j]), y: marks.map((k) => y[k.i]), z: marks.map((k) => z[k.i][k.j] * 1.04),
+        text: marks.map((k) => k.chunk), marker: { size: 5, color: css("--accent-2") }, hovertemplate: "<b>%{text}</b><br>%{z:,.0f} contracts<extra></extra>" });
+      const ax = (t) => ({ title: { text: t, font: { color: ink, size: 12 } }, tickfont: { color: ink, size: 10 }, gridcolor: grid, zerolinecolor: grid, backgroundcolor: "rgba(0,0,0,0)" });
+      Plotly.newPlot("plot3d", traces, { margin: { l: 0, r: 0, t: 0, b: 0 }, paper_bgcolor: "rgba(0,0,0,0)", showlegend: false,
+        scene: { xaxis: ax("% from price"), yaxis: ax("days to expiry"), zaxis: ax("open interest"), camera: { eye: { x: 1.5, y: -1.6, z: 0.9 } } } },
+        { displaylogo: false, responsive: true });
+    };
+    if (window.Plotly) return go();
+    plotlyLoading = plotlyLoading || new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.plot.ly/plotly-2.35.2.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    plotlyLoading.then(go, () => (box.innerHTML = '<p class="muted">Could not load the 3D library (needs internet). The heat map works offline.</p>'));
+    $("sLegend").innerHTML = '<span class="muted">Drag to rotate, scroll to zoom. Orange dots are live chunks.</span>';
+  }
+
+  // ---------- thesis comparison ----------
+  function drawThesis() {
+    const R = D.research || {}, S = R.signal_map || {}, vf = R.vol_focus || {}, va = R.vol_all || {}, fr = (R.flow_rule || {}).all || {};
+    const ev = Object.fromEntries((R.events || []).map((e) => [e.id, e]));
+    const score = (id, mk) => { const e = ev[id]; if (!e || e.status !== "tested") return null; let r = 0, w = 0;
+      Object.entries(e.markets).forEach(([a, m]) => { if (!mk || mk.includes(a)) { r += m.pointing_right || 0; w += m.pointing_wrong || 0; } }); return [r, w]; };
+    const rw = (x) => x ? `${x[0]} right vs ${x[1]} wrong` : "not tested";
+    const c = (f, y) => ((S.corr || {})[f] || {})[y];
+    const cs = (x) => x ? `${x.rho > 0 ? "+" : ""}${x.rho.toFixed(2)} (p ${x.p})` : "-";
+    const dir = (R.direction_all || {})["10"] || {};
+    const comb = S.combined || {};
+    const combOk = Object.values(comb).flat().length && Object.values(comb).flat().every((x) => x.p < 0.05);
+    const nqDiv = (((ev["nvda-return"] || {}).markets || {}).NQ || {}).diverge_days || [];
+    const V = { good: '<span class="verdict good">Supported</span>', great: '<span class="verdict good">Supported, strongly</span>', mixed: '<span class="verdict meh">Mixed</span>',
+      bad: '<span class="verdict bad">Didn\'t hold</span>', rev: '<span class="verdict bad">Reversed</span>', na: '<span class="verdict meh">Can\'t test yet</span>' };
+    const rows = [
+      ["Moves after footprints beat what options priced in <span class='muted'>(the thesis's first \"wrong if\")</span>",
+        "Realized vs implied vol over the 10 days after each chunk",
+        vf.after_chunk ? `After chunks in focus the market moved <b>${vf.after_chunk.toFixed(2)}x</b> what options priced vs ${vf.random_days.toFixed(2)}x on random days (p ${vf.p_value}); every chunk: ${va.after_chunk.toFixed(2)}x (p ${va.p_value}).` : "-",
+        vf.p_value < 0.05 ? V.great : V.mixed],
+      ["Footprints show up <i>before</i> the headline, not after <span class='muted'>(third \"wrong if\")</span>",
+        "Event tests: strong chunks in the 10 days before each event",
+        `Nvidia reinstatement: ${rw(score("nvda-return", ["ES", "NQ"]))}. Oil drop after the Oct 30 sell-off: ${rw(score("selloff-oct30", ["CL"]))} in crude. Scandal breaking: ${rw(score("nvda-scandal", ["ES", "NQ"]))}.`,
+        V.mixed + '<div class="small muted">works for slow build-ups, misses sudden surprises</div>'],
+      ["Options lean against the stock's own move before the news <span class='muted'>(the Jensen lesson: calls piling up while the price fell)</span>",
+        "Divergence (price one way, new money the other) and agreement with the crowd's lean",
+        `NQ showed divergence on ${nqDiv.length ? nqDiv.map(md).join(", ") : "the days before"} right before the reinstatement. Across all chunks, agreeing with the crowd went with worse outcomes: ${cs(c("crowd_agrees", "y_spread"))} with spread P&amp;L, ${cs(c("crowd_agrees", "y_move"))} with direction.`,
+        V.great + '<div class="small muted">the strongest single signal we found</div>'],
+      ["Expensive options mean informed buyers <span class='muted'>(Cremers &amp; Weinbaum; the greeks layer)</span>",
+        "Quiet builds (vol eased while OI grew) vs loud builds (someone paid up)",
+        `The opposite happened: loud builds went the wrong way (${cs(c("vol_paid_up", "y_move"))} with direction) and quiet builds the right way. Following quiet and fading loud: ${fr.n ? `${fr.mean_return_on_risk}% per trade on risk vs ${fr.random_days_mean}% random (${fr.n} trades, p ${fr.p_value})` : "-"}.`,
+        V.rev + '<div class="small muted">paying up looked like crowding, not knowledge</div>'],
+      ["A footprint tells you the direction <span class='muted'>(0.3&ndash;0.8% per flagged trade)</span>",
+        "Futures move over 5/10/20 days after each chunk, vs random days",
+        dir.n ? `Hit rate ${(dir.hit_rate * 100).toFixed(0)}% over ${dir.n} chunks at 10 days (p ${dir.p_value}). The chunk alone is a coin flip.` : "-",
+        V.bad],
+      ["Footprints line up across linked markets <span class='muted'>(the \"web\")</span>",
+        "\"Same bet in other markets\" flag; rates chunks leading stocks",
+        `No link: ${cs(c("confirmed_elsewhere", "y_move"))} with direction; rates-to-stocks lead/lag wasn't significant. Daily futures options may be too coarse for this; the thesis's minute-level stock web is a better place for it.`,
+        V.bad],
+      ["Big fast trades (the spring oil whales) are the clearest footprints",
+        "Event cards for Mar 23, Apr 7, Apr 21",
+        "Not testable here: those were futures trades placed minutes before the news, our data is daily open interest, and the dates are before our history starts (they need expired contracts from LSEG).",
+        V.na],
+    ];
+    $("vsThesis").innerHTML = `<div class="scroll" style="max-height:none"><table class="tbl"><thead><tr><th style="width:24%">The thesis said</th><th style="width:18%">How we tested it</th><th>What happened</th><th style="width:14%">Verdict</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr><td>${r[0]}</td><td class="small">${r[1]}</td><td class="small">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>
+      <div class="grid2" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(420px,1fr))">
+        <div class="box"><h4>What went exceptionally well</h4><ul class="small" style="margin:4px 0 0;padding-left:18px">
+          <li><b>Volatility.</b> The thesis's core claim (moves beat what options priced) held up best: chunks say <i>that</i> something is coming.</li>
+          <li><b>Going against the crowd.</b> Not in the original plan as a signal; it came out of the "abnormality inside the abnormality" idea and became the strongest one.</li>
+          <li><b>Combining signals.</b> ${combOk ? "A combined score fit on one half of the data predicted the other half in every test." : "Mixed out of sample."}</li>
+          <li><b>The engine itself.</b> No look-ahead, a stable noise bar, and fake builds planted in the real data get found.</li></ul></div>
+        <div class="box"><h4>What didn't go as planned</h4><ul class="small" style="margin:4px 0 0;padding-left:18px">
+          <li><b>Direction.</b> The thesis expected footprints to point the way; on their own they don't.</li>
+          <li><b>"Paying up = knowing."</b> Reversed. The literature's expensive-options signal pointed the wrong way here.</li>
+          <li><b>First versions of the engine.</b> The first chunk rule fired 547 times; the first fair curve made every round strike look 100x; the first strength measure couldn't tell real data from shuffled data. Each was caught by a test and rebuilt.</li>
+          <li><b>Data.</b> LSEG's daily request limit blocked silver, copper and yen; ES, NQ and ZN only have quarterly options so far; options that expired before the pull aren't in the history.</li>
+          <li><b>Sudden news.</b> Daily data can't see a trade placed 15 minutes before a post, so the scandal and the spring oil trades slip past it.</li></ul></div>
+        <div class="box"><h4>New ideas that came out of testing</h4><ul class="small" style="margin:4px 0 0;padding-left:18px">
+          <li><b>Quiet vs loud builds</b>: who is behind the open interest matters more than how much there is.</li>
+          <li><b>Storm mode</b>: when a whole market is churning, judge a chunk against that day, not against normal days.</li>
+          <li><b>Divergence</b>: price one way, new money the other, as a market-level warning.</li>
+          <li><b>A noise test instead of a fixed top-N</b>: the data decides how much to show.</li>
+          <li><b>Trade the volatility, not just the direction</b>: sell premium alongside quiet builds; don't sell premium into a chunk in focus.</li></ul></div>
+        <div class="box"><h4>The thesis, revised</h4><div class="small">
+          Big positioning does show up before the news, and the move that follows does beat what options priced in. But <b>the footprint tells you <i>that</i> a move is coming more than <i>which way</i></b>.
+          Direction comes from <b>who</b> is positioning: quiet builds and positions that go against the crowd have been right; loud, crowded ones have been wrong.
+          <div class="note" style="margin-top:8px">All of this is from about 60 trading days and a handful of events, found while exploring. The next step is to let it run daily through Sanji and see whether it holds on days it has never seen.</div></div></div>
+      </div>`;
+  }
+
+  // ---------- coverage ----------
+  $("cov").innerHTML = `<thead><tr><th>Market</th><th class="r">Contracts</th><th class="r">Coverage</th><th>Missing days</th><th>Estimated (filled, not used)</th><th>Partial days</th><th class="r">Blank OI</th><th>Status</th></tr></thead><tbody>` +
+    MK.filter((k) => D.coverage.assets[k]).map((k) => { const a = D.coverage.assets[k];
+      const est = (D.est_days || []).filter((x) => x[0] === k).map((x) => md(x[1]));
+      return `<tr><td><b>${k}</b> <span class="muted small">${esc(A[k].name)}</span></td><td class="r">${num(a.contracts)}</td><td class="r">${(a.coverage * 100).toFixed(2)}%</td>
+        <td class="small">${a.missing_days.length ? a.missing_days.map(md).join(", ") : "-"}</td>
+        <td class="small">${est.length ? est.join(", ") : "-"}</td>
+        <td class="small">${a.partial_days.length ? a.partial_days.slice(0, 6).map((p) => `${md(p.date)} (${p.contracts_missing})`).join(", ") + (a.partial_days.length > 6 ? ` +${a.partial_days.length - 6} more` : "") : "-"}</td>
+        <td class="r">${a.blank_oi}</td><td>${a.ok ? '<span class="ok">✓ clean</span>' : est.length || a.missing_days.length ? '<span class="warn">⚠ day filled</span>' : a.coverage >= 0.98 ? '<span class="ok">✓ minor</span>' : '<span class="warn">⚠ check</span>'}</td></tr>`; }).join("") + "</tbody>" +
+    `<caption class="small muted" style="caption-side:bottom;text-align:left;padding-top:8px">Partial days are mostly new strikes being listed or old ones being delisted, not missing data. Thanksgiving (Nov 26) is a market holiday.
+      Contracts that expired before the pull date are not in this backfill yet (LSEG lists only live contracts); running daily fixes that going forward.</caption>`;
+
+  // ---------- definitions ----------
+  const g = D.cfg;
+  $("defs").innerHTML = `<ul style="margin:0;padding-left:18px">
+    <li><b>Where we look:</b> options on ${MAIN.length} futures markets, every standard expiry from now to ${g.max_dte} days out (weeklies left out), ${g.buckets} buckets either side of the price.</li>
+    <li><b>The fair curve</b> is judged on moneyness bins, not single strikes: traders crowd round strikes ($4,100 gold, 7,000 S&amp;P), so comparing one strike to its neighbours makes every round strike look 100x. A bin holding ${g.off_min}x+ its neighbours' median is off the curve.</li>
+    <li><b>A chunk starts</b> (after a ${g.warmup}-day warm-up) when a contract is off the curve <i>and</i> up ${(g.rising_10 * 100).toFixed(0)}%+ over 10 days, or its 10-day build is ${g.build_z}x+ what its normal daily wiggle would add up to, or one day jumps ${g.spike_z}x+. It must hold ${(g.min_share * 100).toFixed(1)}%+ of the market's open interest (${(g.min_chunk_share * 100).toFixed(1)}% for the whole chunk) and span at most ${g.width_bins} bins.</li>
+    <li><b>Followed every day:</b> Growing = up ${(g.grow_1d * 100).toFixed(0)}%+ on the day and ${(g.grow_5d * 100).toFixed(0)}%+ over 5 days. Shrinking = below ${(g.shrink * 100).toFixed(0)}% of its peak. Done = below ${(g.done * 100).toFixed(0)}% of peak or expired.</li>
+    <li><b>Build strength</b> = how much the chunk's total grew over 10 days, measured against its own day-to-day wiggle. Positions piled on day after day score high; one random-sized trade scores low.</li>
+    <li><b>The noise test (Focus):</b> the engine is re-run on ${FOC.runs || g.null_runs} shuffled copies of the data (each contract keeps its own daily changes, in random order). Whatever it finds there is noise. The bar is the lowest strength where noise is at most ${Math.round(g.fdr_q * 100)}% of what clears it (a false discovery rate). A chunk is also in focus after a <b>size shock</b>: a one-day add bigger than ${(g.shock_q * 100).toFixed(1)}% of all daily adds that market has seen. Focus also needs $${(g.focus_min_usd / 1e6).toFixed(0)}M+ notional. Calm stretches show little, busy ones show more: there's no fixed top-N.</li>
+    <li><b>Market mood:</b> <i>storm</i> = the whole market's open-interest churn is ${g.storm_z}+ robust z above its last 20 days; in a storm a chunk only counts if it stands out ${g.standout_z}+ z above that day's other builds. <i>Lean</i> = which side got more new open interest over 5 days. <i>Against the tide</i> = a chunk building the other way from a ${Math.round(g.tide * 100)}%+ lean. <i>Divergence</i> = price moved one way by more than its normal 5-day range while new money leaned the other.</li>
+    <li><b>Edge-case flags</b> move the score: steady build (+), confirmed in other markets (+), stands out in a storm (+), against the tide (+), divergence (+), one-day spike (&minus;), expiry right after FOMC/CPI/OPEC (&minus;), roll season (&minus;), repeats a quarter later (&minus;), spread pair (&minus;), storm noise (&minus;, and kept out of Focus), data gap (&minus;).</li>
+    <li><b>Estimated days</b> (LSEG missing a day for one market) are filled with the average of the days around them, drawn dotted, and never used.</li>
+    <li><b>Assumption to test:</b> open interest doesn't say who bought. The "who's behind it" line uses implied vol while the chunk grew: rising = people paying up (buyers).</li></ul>`;
+  $("foot").innerHTML = `Data as of ${esc(D.asof)}${D.demo ? " (simulated)" : ""} &middot; built ${esc(D.built)} &middot; ${D.coverage.days} trading days &middot; files: <code>fetch_oi.py</code> &rarr; <code>build.py</code> &rarr; this page.`;
+
+  drawViewChips();
+  chips("fMarket", [["ALL", "All markets"], ...MK.map((k) => [k, A[k].test_only ? k + " (case study)" : k])], "m", drawFeed);
+  chips("fType", [["ALL", "All changes"], ["NEW", "New"], ["GROWING", "Growing"], ["SHRINKING", "Shrinking"], ["DONE", "Done"]], "t", drawFeed);
+  selected = [...shownSet()][0] || (Object.values(C).filter((c) => c.state !== "DONE").sort((a, b) => b.score - a.score)[0] || {}).id || null;
+  refreshAll(); drawDetail(); drawMood(); drawEvents(); drawTests(); drawThesis(); drawSurfaceControls(); drawSurface();
+})();
+</script>
+</body>
+</html>

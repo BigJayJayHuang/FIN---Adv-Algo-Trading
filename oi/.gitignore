@@ -1,0 +1,6 @@
+data/rows.csv.gz
+data/rows_*.csv.gz
+data/raw/
+data/raw_*/
+data/demo_rows.csv.gz
+__pycache__/

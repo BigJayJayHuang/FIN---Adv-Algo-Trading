@@ -1,0 +1,41 @@
+{
+ "when": "2026-12-11T20:07:50",
+ "assets": {
+  "SI": {
+   "lseg_root": "SI",
+   "ok": false,
+   "futures_method": null,
+   "futures_found": 0,
+   "futures_errors": [
+    "0#SI:: LDError: Too many requests, please try again later. Requested universes: ['0#SI:']. Requested fields: ['EXPIR_DATE', 'CF_LAST', 'SETTLE', 'TRDPRC_1']",
+    "0#SI+: LDError: Too many requests, please try again later. Requested universes: ['0#SI+']. Requested fields: ['EXPIR_DATE', 'CF_LAST', 'SETTLE', 'TRDPRC_1']",
+    "0#SI: LDError: Too many requests, please try again later. Requested universes: ['0#SI']. Requested fields: ['EXPIR_DATE', 'CF_LAST', 'SETTLE', 'TRDPRC_1']"
+   ],
+   "continuation": null
+  },
+  "HG": {
+   "lseg_root": "HG",
+   "ok": false,
+   "futures_method": null,
+   "futures_found": 0,
+   "futures_errors": [
+    "0#HG:: LDError: Too many requests, please try again later. Requested universes: ['0#HG:']. Requested fields: ['EXPIR_DATE', 'CF_LAST', 'SETTLE', 'TRDPRC_1']",
+    "0#HG+: LDError: Too many requests, please try again later. Requested universes: ['0#HG+']. Requested fields: ['EXPIR_DATE', 'CF_LAST', 'SETTLE', 'TRDPRC_1']",
+    "0#HG: LDError: Too many requests, please try again later. Requested universes: ['0#HG']. Requested fields: ['EXPIR_DATE', 'CF_LAST', 'SETTLE', 'TRDPRC_1']"
+   ],
+   "continuation": null
+  },
+  "6J": {
+   "lseg_root": "JY",
+   "ok": false,
+   "futures_method": null,
+   "futures_found": 0,
+   "futures_errors": [
+    "0#JY:: LDError: Too many requests, please try again later. Requested universes: ['0#JY:']. Requested fields: ['EXPIR_DATE', 'CF_LAST', 'SETTLE', 'TRDPRC_1']",
+    "0#JY+: LDError: Too many requests, please try again later. Requested universes: ['0#JY+']. Requested fields: ['EXPIR_DATE', 'CF_LAST', 'SETTLE', 'TRDPRC_1']",
+    "0#JY: LDError: Too many requests, please try again later. Requested universes: ['0#JY']. Requested fields: ['EXPIR_DATE', 'CF_LAST', 'SETTLE', 'TRDPRC_1']"
+   ],
+   "continuation": null
+  }
+ }
+}
