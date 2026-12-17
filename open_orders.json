@@ -1,14 +1,1 @@
-[
-  {
-    "id": "nvda-striker-long-2026-12-16",
-    "for": "2026-12-16",
-    "order_type": "mkt",
-    "action": "BUY",
-    "qty": 3,
-    "underlying": 4815747,
-    "contract": "put",
-    "expiry": "2026-12-21",
-    "strike": 117.0,
-    "ref": "open"
-  }
-]
+[]
