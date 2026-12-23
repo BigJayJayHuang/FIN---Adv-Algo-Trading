@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T08:56:41Z",
-  "for": "2026-12-22",
-  "asof": "2026-12-21",
+  "generated_at": "2026-12-23T08:49:07Z",
+  "for": "2026-12-23",
+  "asof": "2026-12-22",
   "demo": false,
   "lseg_enabled": false,
   "positions_file": false,
@@ -24,209 +24,25 @@
       ],
       "extra": {},
       "feat": {
-        "asof": "2026-12-21",
-        "spot": 391.54,
-        "rv20": 0.7463,
-        "sma20": 381.6525,
-        "ret5": 0.1213,
-        "ret1": 0.0412,
-        "n_closes": 49.0,
-        "n_contracts": 630,
-        "ok": true,
-        "total_premium": 187388973.0,
-        "n_unusual": 73,
-        "unusual_premium": 78639211.0,
-        "unusual_share": 0.4197,
-        "n_straddle_legs": 26,
-        "flow_score": 0.0,
-        "flow_score_all": 0.0,
-        "put_call_vol": 0.6125,
-        "flow_delta_usd": 0.0,
-        "flow_vega_usd": 0.0,
-        "top_unusual": [
-          {
-            "expiry": "2026-12-23",
-            "type": "P",
-            "strike": 395.0,
-            "volume": 12367,
-            "oi": 26,
-            "vol_oi": 475.7,
-            "premium": 7976715.0,
-            "iv": 0.3933,
-            "delta": -0.61,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-23",
-            "type": "P",
-            "strike": 392.5,
-            "volume": 11982,
-            "oi": 145,
-            "vol_oi": 82.6,
-            "premium": 6242622.0,
-            "iv": 0.4113,
-            "delta": -0.523,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-23",
-            "type": "C",
-            "strike": 395.0,
-            "volume": 16013,
-            "oi": 142,
-            "vol_oi": 112.8,
-            "premium": 5044095.0,
-            "iv": 0.0313,
-            "delta": 0.0,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-24",
-            "type": "P",
-            "strike": 397.5,
-            "volume": 4445,
-            "oi": 42,
-            "vol_oi": 105.8,
-            "premium": 3911600.0,
-            "iv": 0.3779,
-            "delta": -0.661,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-24",
-            "type": "C",
-            "strike": 400.0,
-            "volume": 16605,
-            "oi": 10947,
-            "vol_oi": 1.5,
-            "premium": 3902175.0,
-            "iv": 0.0625,
-            "delta": 0.0,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-24",
-            "type": "P",
-            "strike": 395.0,
-            "volume": 5388,
-            "oi": 378,
-            "vol_oi": 14.3,
-            "premium": 3841644.0,
-            "iv": 0.3726,
-            "delta": -0.592,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-23",
-            "type": "P",
-            "strike": 390.0,
-            "volume": 8143,
-            "oi": 81,
-            "vol_oi": 100.5,
-            "premium": 3216485.0,
-            "iv": 0.0156,
-            "delta": -0.0,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-30",
-            "type": "C",
-            "strike": 397.5,
-            "volume": 5107,
-            "oi": 83,
-            "vol_oi": 61.5,
-            "premium": 3064200.0,
-            "iv": 0.0313,
-            "delta": 0.002,
-            "aggressor": 0.0
-          }
-        ],
-        "atm_expiry": "2026-12-28",
-        "atm_iv": 0.3109,
-        "skew25": -0.0085,
-        "vrp": -0.4354,
-        "iv_over_rv": 0.4166,
-        "iv_change_1d": -0.1853,
-        "iv_rank": 0.0,
-        "iv_history_n": 17,
-        "gex_usd": 177109125.0,
-        "gex_norm": 0.4737,
-        "gamma_flip": 390.5,
-        "call_wall": 400.0,
-        "put_wall": 300.0,
-        "days_to_earnings": 37
+        "asof": "2026-12-22",
+        "spot": null,
+        "rv20": 0.7378,
+        "sma20": 380.796,
+        "ret5": 0.0809,
+        "ret1": 0.0343,
+        "n_closes": 48.0,
+        "n_contracts": 0,
+        "ok": false
       },
       "decision": {
         "mode": "IDLE",
         "direction": 0,
-        "points": 1,
+        "points": 0,
         "qty": 0,
         "structure": null,
-        "striker_checks": [
-          {
-            "name": "Irregular flow",
-            "passed": true,
-            "value": "42% of premium, 73 contracts",
-            "need": ">= 20% and >= 3"
-          },
-          {
-            "name": "Flow is one-sided",
-            "passed": false,
-            "value": "+0.00",
-            "need": "|score| >= 0.35"
-          },
-          {
-            "name": "IV popped",
-            "passed": false,
-            "value": "-18.5%",
-            "need": ">= +8% vs last night"
-          },
-          {
-            "name": "Dealers short gamma",
-            "passed": false,
-            "value": "+0.47",
-            "need": "< 0"
-          },
-          {
-            "name": "Price agrees with flow",
-            "passed": false,
-            "value": "+12.1% (5d)",
-            "need": "same sign as flow"
-          }
-        ],
-        "sleeper_checks": [
-          {
-            "name": "Quiet tape",
-            "passed": false,
-            "value": "42% irregular",
-            "need": "< 20%"
-          },
-          {
-            "name": "Flow not leaning against the spread",
-            "passed": true,
-            "value": "+0.00",
-            "need": "not <= -0.35"
-          },
-          {
-            "name": "IV rich vs realized",
-            "passed": false,
-            "value": "-43.5% pts",
-            "need": ">= +3% pts"
-          },
-          {
-            "name": "Dealers not short gamma",
-            "passed": true,
-            "value": "+0.47",
-            "need": ">= -0.15"
-          },
-          {
-            "name": "No earnings soon",
-            "passed": true,
-            "value": "37 days",
-            "need": "> 10 days"
-          }
-        ],
-        "reason": "Heavy irregular flow but no clear direction / not enough confirmation: stand aside"
+        "striker_checks": [],
+        "sleeper_checks": [],
+        "reason": "no usable option chain"
       },
       "orders": []
     },
@@ -243,209 +59,25 @@
       ],
       "extra": {},
       "feat": {
-        "asof": "2026-12-21",
-        "spot": 141.44,
-        "rv20": 1.3402,
-        "sma20": 139.4025,
-        "ret5": 0.1091,
-        "ret1": 0.0266,
-        "n_closes": 49.0,
-        "n_contracts": 501,
-        "ok": true,
-        "total_premium": 294883250.0,
-        "n_unusual": 105,
-        "unusual_premium": 100861489.0,
-        "unusual_share": 0.342,
-        "n_straddle_legs": 50,
-        "flow_score": 0.0,
-        "flow_score_all": 0.0,
-        "put_call_vol": 0.5233,
-        "flow_delta_usd": 0.0,
-        "flow_vega_usd": 0.0,
-        "top_unusual": [
-          {
-            "expiry": "2026-12-23",
-            "type": "C",
-            "strike": 142.0,
-            "volume": 28978,
-            "oi": 3487,
-            "vol_oi": 8.3,
-            "premium": 5534798.0,
-            "iv": 0.0156,
-            "delta": 0.001,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-23",
-            "type": "C",
-            "strike": 141.0,
-            "volume": 20763,
-            "oi": 1795,
-            "vol_oi": 11.6,
-            "premium": 5024646.0,
-            "iv": 0.522,
-            "delta": 0.542,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-28",
-            "type": "C",
-            "strike": 140.0,
-            "volume": 12045,
-            "oi": 1798,
-            "vol_oi": 6.7,
-            "premium": 4697550.0,
-            "iv": 0.3944,
-            "delta": 0.59,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-24",
-            "type": "C",
-            "strike": 143.0,
-            "volume": 21088,
-            "oi": 7046,
-            "vol_oi": 3.0,
-            "premium": 4027808.0,
-            "iv": 0.0313,
-            "delta": 0.0,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-24",
-            "type": "C",
-            "strike": 142.0,
-            "volume": 16432,
-            "oi": 5000,
-            "vol_oi": 3.3,
-            "premium": 3795792.0,
-            "iv": 0.0156,
-            "delta": 0.005,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-23",
-            "type": "C",
-            "strike": 143.0,
-            "volume": 23911,
-            "oi": 984,
-            "vol_oi": 24.3,
-            "premium": 3610561.0,
-            "iv": 0.0313,
-            "delta": 0.0,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-24",
-            "type": "P",
-            "strike": 140.0,
-            "volume": 19348,
-            "oi": 5264,
-            "vol_oi": 3.7,
-            "premium": 3540684.0,
-            "iv": 0.0313,
-            "delta": -0.0,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-23",
-            "type": "P",
-            "strike": 140.0,
-            "volume": 23946,
-            "oi": 842,
-            "vol_oi": 28.4,
-            "premium": 3520062.0,
-            "iv": 0.0313,
-            "delta": -0.0,
-            "aggressor": 0.0
-          }
-        ],
-        "atm_expiry": "2026-12-28",
-        "atm_iv": 0.392,
-        "skew25": -0.003,
-        "vrp": -0.9482,
-        "iv_over_rv": 0.2925,
-        "iv_change_1d": -0.1971,
-        "iv_rank": 0.0,
-        "iv_history_n": 17,
-        "gex_usd": 103526037.0,
-        "gex_norm": 0.2001,
-        "gamma_flip": 140.56,
-        "call_wall": 170.0,
-        "put_wall": 130.0,
-        "days_to_earnings": 65
+        "asof": "2026-12-22",
+        "spot": null,
+        "rv20": 1.3405,
+        "sma20": 139.6295,
+        "ret5": 0.0972,
+        "ret1": 0.1175,
+        "n_closes": 48.0,
+        "n_contracts": 0,
+        "ok": false
       },
       "decision": {
         "mode": "IDLE",
         "direction": 0,
-        "points": 1,
+        "points": 0,
         "qty": 0,
         "structure": null,
-        "striker_checks": [
-          {
-            "name": "Irregular flow",
-            "passed": true,
-            "value": "34% of premium, 105 contracts",
-            "need": ">= 20% and >= 3"
-          },
-          {
-            "name": "Flow is one-sided",
-            "passed": false,
-            "value": "+0.00",
-            "need": "|score| >= 0.35"
-          },
-          {
-            "name": "IV popped",
-            "passed": false,
-            "value": "-19.7%",
-            "need": ">= +8% vs last night"
-          },
-          {
-            "name": "Dealers short gamma",
-            "passed": false,
-            "value": "+0.20",
-            "need": "< 0"
-          },
-          {
-            "name": "Price agrees with flow",
-            "passed": false,
-            "value": "+10.9% (5d)",
-            "need": "same sign as flow"
-          }
-        ],
-        "sleeper_checks": [
-          {
-            "name": "Quiet tape",
-            "passed": false,
-            "value": "34% irregular",
-            "need": "< 20%"
-          },
-          {
-            "name": "Flow not leaning against the spread",
-            "passed": true,
-            "value": "+0.00",
-            "need": "not <= -0.35"
-          },
-          {
-            "name": "IV rich vs realized",
-            "passed": false,
-            "value": "-94.8% pts",
-            "need": ">= +3% pts"
-          },
-          {
-            "name": "Dealers not short gamma",
-            "passed": true,
-            "value": "+0.20",
-            "need": ">= -0.15"
-          },
-          {
-            "name": "No earnings soon",
-            "passed": true,
-            "value": "65 days",
-            "need": "> 10 days"
-          }
-        ],
-        "reason": "Heavy irregular flow but no clear direction / not enough confirmation: stand aside"
+        "striker_checks": [],
+        "sleeper_checks": [],
+        "reason": "no usable option chain"
       },
       "orders": []
     },
@@ -462,209 +94,25 @@
       ],
       "extra": {},
       "feat": {
-        "asof": "2026-12-21",
-        "spot": 458.76,
-        "rv20": 0.4106,
-        "sma20": 462.8905,
-        "ret5": 0.0428,
-        "ret1": 0.0445,
-        "n_closes": 63.0,
-        "n_contracts": 623,
-        "ok": true,
-        "total_premium": 102879254.0,
-        "n_unusual": 33,
-        "unusual_premium": 25525352.0,
-        "unusual_share": 0.2481,
-        "n_straddle_legs": 8,
-        "flow_score": 0.0,
-        "flow_score_all": 0.0,
-        "put_call_vol": 0.373,
-        "flow_delta_usd": 0.0,
-        "flow_vega_usd": 0.0,
-        "top_unusual": [
-          {
-            "expiry": "2027-01-15",
-            "type": "P",
-            "strike": 535.0,
-            "volume": 794,
-            "oi": 275,
-            "vol_oi": 2.9,
-            "premium": 8761790.0,
-            "iv": 1.2897,
-            "delta": -0.61,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2027-01-15",
-            "type": "P",
-            "strike": 560.0,
-            "volume": 375,
-            "oi": 114,
-            "vol_oi": 3.3,
-            "premium": 4524375.0,
-            "iv": 1.0914,
-            "delta": -0.707,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-31",
-            "type": "C",
-            "strike": 470.0,
-            "volume": 6346,
-            "oi": 925,
-            "vol_oi": 6.9,
-            "premium": 2430518.0,
-            "iv": 0.0313,
-            "delta": 0.0,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-24",
-            "type": "C",
-            "strike": 465.0,
-            "volume": 6095,
-            "oi": 820,
-            "vol_oi": 7.4,
-            "premium": 1377470.0,
-            "iv": 0.0313,
-            "delta": 0.0,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-23",
-            "type": "P",
-            "strike": 460.0,
-            "volume": 2172,
-            "oi": 11,
-            "vol_oi": 197.5,
-            "premium": 901380.0,
-            "iv": 0.2618,
-            "delta": -0.547,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-31",
-            "type": "P",
-            "strike": 455.0,
-            "volume": 1229,
-            "oi": 307,
-            "vol_oi": 4.0,
-            "premium": 741087.0,
-            "iv": 0.0156,
-            "delta": -0.0,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-23",
-            "type": "C",
-            "strike": 440.0,
-            "volume": 347,
-            "oi": 121,
-            "vol_oi": 2.9,
-            "premium": 688101.0,
-            "iv": 0.4865,
-            "delta": 0.882,
-            "aggressor": 0.0
-          },
-          {
-            "expiry": "2026-12-23",
-            "type": "C",
-            "strike": 465.0,
-            "volume": 3559,
-            "oi": 670,
-            "vol_oi": 5.3,
-            "premium": 583676.0,
-            "iv": 0.0313,
-            "delta": 0.0,
-            "aggressor": 0.0
-          }
-        ],
-        "atm_expiry": "2026-12-28",
-        "atm_iv": 0.2282,
-        "skew25": 0.0041,
-        "vrp": -0.1824,
-        "iv_over_rv": 0.5558,
-        "iv_change_1d": -0.2431,
-        "iv_rank": 0.0,
-        "iv_history_n": 17,
-        "gex_usd": 73391108.0,
-        "gex_norm": 0.198,
-        "gamma_flip": 454.17,
-        "call_wall": 500.0,
-        "put_wall": 450.0,
-        "days_to_earnings": 37
+        "asof": "2026-12-22",
+        "spot": null,
+        "rv20": 0.3729,
+        "sma20": 464.8675,
+        "ret5": -0.0054,
+        "ret1": 0.04,
+        "n_closes": 62.0,
+        "n_contracts": 0,
+        "ok": false
       },
       "decision": {
         "mode": "IDLE",
         "direction": 0,
-        "points": 1,
+        "points": 0,
         "qty": 0,
         "structure": null,
-        "striker_checks": [
-          {
-            "name": "Irregular flow",
-            "passed": true,
-            "value": "25% of premium, 33 contracts",
-            "need": ">= 20% and >= 3"
-          },
-          {
-            "name": "Flow is one-sided",
-            "passed": false,
-            "value": "+0.00",
-            "need": "|score| >= 0.35"
-          },
-          {
-            "name": "IV popped",
-            "passed": false,
-            "value": "-24.3%",
-            "need": ">= +8% vs last night"
-          },
-          {
-            "name": "Dealers short gamma",
-            "passed": false,
-            "value": "+0.20",
-            "need": "< 0"
-          },
-          {
-            "name": "Price agrees with flow",
-            "passed": false,
-            "value": "+4.3% (5d)",
-            "need": "same sign as flow"
-          }
-        ],
-        "sleeper_checks": [
-          {
-            "name": "Quiet tape",
-            "passed": false,
-            "value": "25% irregular",
-            "need": "< 20%"
-          },
-          {
-            "name": "Flow not leaning against the spread",
-            "passed": true,
-            "value": "+0.00",
-            "need": "not >= +0.35"
-          },
-          {
-            "name": "IV rich vs realized",
-            "passed": false,
-            "value": "-18.2% pts",
-            "need": ">= +3% pts"
-          },
-          {
-            "name": "Dealers not short gamma",
-            "passed": true,
-            "value": "+0.20",
-            "need": ">= -0.15"
-          },
-          {
-            "name": "No earnings soon",
-            "passed": true,
-            "value": "37 days",
-            "need": "> 10 days"
-          }
-        ],
-        "reason": "Heavy irregular flow but no clear direction / not enough confirmation: stand aside"
+        "striker_checks": [],
+        "sleeper_checks": [],
+        "reason": "no usable option chain"
       },
       "orders": []
     }
