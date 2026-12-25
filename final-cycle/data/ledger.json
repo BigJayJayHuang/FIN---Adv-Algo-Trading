@@ -96,5 +96,19 @@
   "strike": 117.0,
   "qty": 3,
   "plan": {}
+ },
+ {
+  "id": "msft-striker-long-2026-12-28",
+  "ticker": "MSFT",
+  "conid": 272093,
+  "for": "2026-12-28",
+  "mode": "STRIKER",
+  "structure": "long_option",
+  "role": "long",
+  "contract": "put",
+  "expiry": "2027-01-08",
+  "strike": 460.0,
+  "qty": 2,
+  "plan": {}
  }
 ]
