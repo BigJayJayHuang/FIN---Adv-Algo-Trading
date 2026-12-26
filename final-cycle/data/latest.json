@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T09:03:08Z",
+  "generated_at": "2026-12-26T08:41:41Z",
   "for": "2026-12-28",
   "asof": "2026-12-24",
   "demo": false,
@@ -51,11 +51,11 @@
         "unusual_premium": 35746950.0,
         "unusual_share": 0.3211,
         "n_straddle_legs": 20,
-        "flow_score": 0.1021,
-        "flow_score_all": -0.0357,
+        "flow_score": 0.1004,
+        "flow_score_all": -0.0355,
         "put_call_vol": 0.4401,
-        "flow_delta_usd": -769812.0,
-        "flow_vega_usd": -109045.0,
+        "flow_delta_usd": -944245.0,
+        "flow_vega_usd": -123054.0,
         "top_unusual": [
           {
             "expiry": "2026-12-31",
@@ -65,8 +65,8 @@
             "oi": 1292,
             "vol_oi": 8.5,
             "premium": 6204830.0,
-            "iv": 0.2968,
-            "delta": 0.479,
+            "iv": 0.3205,
+            "delta": 0.482,
             "aggressor": 0.0
           },
           {
@@ -77,8 +77,8 @@
             "oi": 1252,
             "vol_oi": 4.0,
             "premium": 3488205.0,
-            "iv": 0.3007,
-            "delta": 0.54,
+            "iv": 0.3247,
+            "delta": 0.539,
             "aggressor": 0.2
           },
           {
@@ -89,8 +89,8 @@
             "oi": 1495,
             "vol_oi": 8.3,
             "premium": 2905440.0,
-            "iv": 0.1867,
-            "delta": 0.436,
+            "iv": 0.2156,
+            "delta": 0.446,
             "aggressor": 0.09
           },
           {
@@ -101,8 +101,8 @@
             "oi": 283,
             "vol_oi": 18.0,
             "premium": 1996255.0,
-            "iv": 0.1978,
-            "delta": -0.56,
+            "iv": 0.2284,
+            "delta": -0.55,
             "aggressor": 0.36
           },
           {
@@ -113,8 +113,8 @@
             "oi": 1410,
             "vol_oi": 16.4,
             "premium": 1990900.0,
-            "iv": 0.1889,
-            "delta": 0.214,
+            "iv": 0.218,
+            "delta": 0.247,
             "aggressor": -1.0
           },
           {
@@ -125,8 +125,8 @@
             "oi": 36,
             "vol_oi": 8.2,
             "premium": 1820610.0,
-            "iv": 0.4233,
-            "delta": -0.907,
+            "iv": 0.4332,
+            "delta": -0.901,
             "aggressor": -0.83
           },
           {
@@ -137,8 +137,8 @@
             "oi": 30,
             "vol_oi": 131.0,
             "premium": 1787695.0,
-            "iv": 0.295,
-            "delta": 0.418,
+            "iv": 0.3186,
+            "delta": 0.425,
             "aggressor": 0.2
           },
           {
@@ -149,22 +149,22 @@
             "oi": 105,
             "vol_oi": 53.0,
             "premium": 1476050.0,
-            "iv": 0.1964,
-            "delta": -0.437,
+            "iv": 0.2268,
+            "delta": -0.444,
             "aggressor": -0.11
           }
         ],
         "atm_expiry": "2026-12-31",
-        "atm_iv": 0.2977,
-        "skew25": 0.016,
-        "vrp": -0.4523,
-        "iv_over_rv": 0.3969,
-        "iv_change_1d": 0.0222,
-        "iv_rank": 5.3,
+        "atm_iv": 0.3215,
+        "skew25": 0.0172,
+        "vrp": -0.4285,
+        "iv_over_rv": 0.4286,
+        "iv_change_1d": 0.104,
+        "iv_rank": 10.5,
         "iv_history_n": 19,
-        "gex_usd": 243257880.0,
-        "gex_norm": 0.2937,
-        "gamma_flip": 375.45,
+        "gex_usd": 236732357.0,
+        "gex_norm": 0.2885,
+        "gamma_flip": 374.71,
         "call_wall": 400.0,
         "put_wall": 350.0,
         "days_to_earnings": 34
@@ -172,7 +172,7 @@
       "decision": {
         "mode": "IDLE",
         "direction": 0,
-        "points": 2,
+        "points": 3,
         "qty": 0,
         "structure": null,
         "striker_checks": [
@@ -190,8 +190,8 @@
           },
           {
             "name": "IV popped",
-            "passed": false,
-            "value": "+2.2%",
+            "passed": true,
+            "value": "+10.4%",
             "need": ">= +8% vs last night"
           },
           {
@@ -223,7 +223,7 @@
           {
             "name": "IV rich vs realized",
             "passed": false,
-            "value": "-45.2% pts",
+            "value": "-42.9% pts",
             "need": ">= +3% pts"
           },
           {
@@ -270,11 +270,11 @@
         "unusual_premium": 73485949.0,
         "unusual_share": 0.4327,
         "n_straddle_legs": 40,
-        "flow_score": 0.0129,
-        "flow_score_all": -0.2447,
+        "flow_score": 0.0132,
+        "flow_score_all": -0.2431,
         "put_call_vol": 0.4354,
-        "flow_delta_usd": 1043074.0,
-        "flow_vega_usd": 378730.0,
+        "flow_delta_usd": 1172330.0,
+        "flow_vega_usd": 381260.0,
         "top_unusual": [
           {
             "expiry": "2026-12-31",
@@ -284,8 +284,8 @@
             "oi": 16901,
             "vol_oi": 3.0,
             "premium": 9079684.0,
-            "iv": 0.4009,
-            "delta": 0.361,
+            "iv": 0.4331,
+            "delta": 0.372,
             "aggressor": 0.0
           },
           {
@@ -296,8 +296,8 @@
             "oi": 1218,
             "vol_oi": 44.9,
             "premium": 5582154.0,
-            "iv": 0.2632,
-            "delta": 0.394,
+            "iv": 0.3042,
+            "delta": 0.41,
             "aggressor": 0.33
           },
           {
@@ -308,8 +308,8 @@
             "oi": 2212,
             "vol_oi": 13.5,
             "premium": 4276013.0,
-            "iv": 0.2603,
-            "delta": 0.494,
+            "iv": 0.3008,
+            "delta": 0.497,
             "aggressor": 0.2
           },
           {
@@ -320,8 +320,8 @@
             "oi": 37382,
             "vol_oi": 1.6,
             "premium": 4101267.0,
-            "iv": 0.4104,
-            "delta": 0.173,
+            "iv": 0.4434,
+            "delta": 0.192,
             "aggressor": 0.5
           },
           {
@@ -332,8 +332,8 @@
             "oi": 3824,
             "vol_oi": 2.7,
             "premium": 3182150.0,
-            "iv": 0.4063,
-            "delta": 0.508,
+            "iv": 0.4387,
+            "delta": 0.509,
             "aggressor": -1.0
           },
           {
@@ -344,8 +344,8 @@
             "oi": 492,
             "vol_oi": 7.7,
             "premium": 3141855.0,
-            "iv": 0.4092,
-            "delta": -0.899,
+            "iv": 0.4727,
+            "delta": -0.864,
             "aggressor": -0.04
           },
           {
@@ -356,8 +356,8 @@
             "oi": 7420,
             "vol_oi": 1.5,
             "premium": 2891608.0,
-            "iv": 0.2666,
-            "delta": 0.69,
+            "iv": 0.3076,
+            "delta": 0.667,
             "aggressor": 0.64
           },
           {
@@ -368,22 +368,22 @@
             "oi": 4103,
             "vol_oi": 1.6,
             "premium": 2455355.0,
-            "iv": 0.3728,
-            "delta": 0.621,
+            "iv": 0.4082,
+            "delta": 0.613,
             "aggressor": -1.0
           }
         ],
         "atm_expiry": "2026-12-31",
-        "atm_iv": 0.3954,
-        "skew25": -0.0098,
-        "vrp": -0.9455,
-        "iv_over_rv": 0.2949,
-        "iv_change_1d": 0.0053,
+        "atm_iv": 0.427,
+        "skew25": -0.0103,
+        "vrp": -0.9139,
+        "iv_over_rv": 0.3184,
+        "iv_change_1d": 0.0857,
         "iv_rank": 10.5,
         "iv_history_n": 19,
-        "gex_usd": 138095637.0,
-        "gex_norm": 0.1556,
-        "gamma_flip": 134.8,
+        "gex_usd": 133152665.0,
+        "gex_norm": 0.1516,
+        "gamma_flip": 134.62,
         "call_wall": 170.0,
         "put_wall": 130.0,
         "days_to_earnings": 62
@@ -391,7 +391,7 @@
       "decision": {
         "mode": "IDLE",
         "direction": 0,
-        "points": 2,
+        "points": 3,
         "qty": 0,
         "structure": null,
         "striker_checks": [
@@ -409,14 +409,14 @@
           },
           {
             "name": "IV popped",
-            "passed": false,
-            "value": "+0.5%",
+            "passed": true,
+            "value": "+8.6%",
             "need": ">= +8% vs last night"
           },
           {
             "name": "Dealers short gamma",
             "passed": false,
-            "value": "+0.16",
+            "value": "+0.15",
             "need": "< 0"
           },
           {
@@ -442,13 +442,13 @@
           {
             "name": "IV rich vs realized",
             "passed": false,
-            "value": "-94.5% pts",
+            "value": "-91.4% pts",
             "need": ">= +3% pts"
           },
           {
             "name": "Dealers not short gamma",
             "passed": true,
-            "value": "+0.16",
+            "value": "+0.15",
             "need": ">= -0.15"
           },
           {
@@ -490,10 +490,10 @@
         "unusual_share": 0.6131,
         "n_straddle_legs": 2,
         "flow_score": -0.9717,
-        "flow_score_all": -0.7623,
+        "flow_score_all": -0.7615,
         "put_call_vol": 0.6613,
-        "flow_delta_usd": -4032449.0,
-        "flow_vega_usd": -89036.0,
+        "flow_delta_usd": -4070502.0,
+        "flow_vega_usd": -87032.0,
         "top_unusual": [
           {
             "expiry": "2027-01-15",
@@ -503,8 +503,8 @@
             "oi": 114,
             "vol_oi": 12.5,
             "premium": 13438425.0,
-            "iv": 0.511,
-            "delta": -0.915,
+            "iv": 0.5231,
+            "delta": -0.909,
             "aggressor": 1.0
           },
           {
@@ -515,8 +515,8 @@
             "oi": 275,
             "vol_oi": 5.6,
             "premium": 10845450.0,
-            "iv": 0.4822,
-            "delta": -0.859,
+            "iv": 0.4935,
+            "delta": -0.853,
             "aggressor": 1.0
           },
           {
@@ -527,8 +527,8 @@
             "oi": 133,
             "vol_oi": 9.1,
             "premium": 9773600.0,
-            "iv": 0.5197,
-            "delta": -0.872,
+            "iv": 0.5319,
+            "delta": -0.865,
             "aggressor": 1.0
           },
           {
@@ -539,8 +539,8 @@
             "oi": 61,
             "vol_oi": 10.8,
             "premium": 5913600.0,
-            "iv": 0.4807,
-            "delta": -0.918,
+            "iv": 0.4919,
+            "delta": -0.912,
             "aggressor": 1.0
           },
           {
@@ -551,8 +551,8 @@
             "oi": 515,
             "vol_oi": 5.8,
             "premium": 2048835.0,
-            "iv": 0.239,
-            "delta": 0.558,
+            "iv": 0.2581,
+            "delta": 0.555,
             "aggressor": -1.0
           },
           {
@@ -563,8 +563,8 @@
             "oi": 56,
             "vol_oi": 83.2,
             "premium": 610067.0,
-            "iv": 0.139,
-            "delta": 0.324,
+            "iv": 0.1605,
+            "delta": 0.347,
             "aggressor": -1.0
           },
           {
@@ -575,8 +575,8 @@
             "oi": 92,
             "vol_oi": 16.0,
             "premium": 531000.0,
-            "iv": 0.1497,
-            "delta": 0.602,
+            "iv": 0.1729,
+            "delta": 0.59,
             "aggressor": -0.1
           },
           {
@@ -587,22 +587,22 @@
             "oi": 102,
             "vol_oi": 9.1,
             "premium": 500950.0,
-            "iv": 0.2354,
-            "delta": 0.493,
+            "iv": 0.2543,
+            "delta": 0.495,
             "aggressor": -0.27
           }
         ],
         "atm_expiry": "2026-12-31",
-        "atm_iv": 0.2564,
-        "skew25": 0.0068,
-        "vrp": -0.1838,
-        "iv_over_rv": 0.5824,
-        "iv_change_1d": 0.2031,
+        "atm_iv": 0.2769,
+        "skew25": 0.0074,
+        "vrp": -0.1633,
+        "iv_over_rv": 0.6291,
+        "iv_change_1d": 0.2995,
         "iv_rank": 10.5,
         "iv_history_n": 19,
-        "gex_usd": 224964035.0,
-        "gex_norm": 0.2561,
-        "gamma_flip": 452.08,
+        "gex_usd": 226756704.0,
+        "gex_norm": 0.2576,
+        "gamma_flip": 451.37,
         "call_wall": 500.0,
         "put_wall": 450.0,
         "days_to_earnings": 34
@@ -629,7 +629,7 @@
           {
             "name": "IV popped",
             "passed": true,
-            "value": "+20.3%",
+            "value": "+29.9%",
             "need": ">= +8% vs last night"
           },
           {
@@ -650,7 +650,7 @@
         "strikes": {
           "long": "pct:-1"
         },
-        "expected_move": 0.0355
+        "expected_move": 0.0383
       },
       "orders": [
         "msft-striker-long-2026-12-28"
